@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZTARS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Barra Flotante -->
+    <nav class="floating-nav" id="floatingNav">
+        <div class="nav-container">
+            <!-- Logo Izquierdo -->
+            <a href="/" class="nav-logo">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="RizeWorld Logo">
+            </a>
+
+            <!-- Enlaces de Navegación -->
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#case-study">Case Study</a></li>
+            </ul>
+
+            <!-- Avatar Derecho -->
+            <a href="#profile" class="nav-avatar">
+                <img src="{{ url_for('static', filename='images/zee.png') }}" alt="User Avatar">
+            </a>
+
+            <!-- Botón Hamburguesa (Móvil) -->
+            <button class="nav-toggle" id="navToggle" aria-label="Menú">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div class="nav-mobile-menu" id="navMobileMenu">
+            <ul class="nav-mobile-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#case-study">Case Study</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido de la página -->
+    {% block content %}{% endblock %}
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

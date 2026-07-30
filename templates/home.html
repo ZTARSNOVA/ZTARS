@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Sección Hero con Fondo Animado -->
+<section class="hero-section">
+    <div class="hero-background">
+        <img src="{{ url_for('static', filename='images/Background1.gif') }}" alt="Background Animado" class="hero-gif">
+    </div>
+</section>
+
+<!-- Contenido Principal Scrollable -->
+<main class="main-content" id="content">
+    
+    <!-- Sección About -->
+    <section class="content-section">
+        <div class="container">
+            <h2>About</h2>
+            <p>ZTARSNOVA es una comunidad que impulsa proyectos de impacto social mediante solucciones tecnológicas innovadoras, alineadas con los Objetivos de Desarrollo Sostenible ODS. Nuestra misión es empoderar a los jóvenes para que sean agentes de cambio en sus comunidades.</p>
+        </div>
+    </section>
+
+    <!-- Sección Categorías con Botones Circulares -->
+    <section class="content-section alt-bg">
+        <div class="container">
+            <h2>Explora Nuestras Áreas</h2>
+            <p class="section-description">Selecciona una categoría para comenzar tu aventura</p>
+            
+            <div class="circular-buttons-container">
+                <!-- Botón Educación -->
+                <a href="/educacion" class="circular-button">
+                    <div class="button-circle">
+                        <img src="{{ url_for('static', filename='images/Educacion.png') }}" alt="Educación">
+                    </div>
+                    <span class="button-label">Educación</span>
+                    <div class="button-glow"></div>
+                </a>
+
+                <!-- Botón MKT -->
+                <a href="/mkt" class="circular-button">
+                    <div class="button-circle">
+                        <img src="{{ url_for('static', filename='images/MKT.png') }}" alt="MKT">
+                    </div>
+                    <span class="button-label">MKT</span>
+                    <div class="button-glow"></div>
+                </a>
+
+                <!-- Botón IA -->
+                <a href="/ia" class="circular-button">
+                    <div class="button-circle">
+                        <img src="{{ url_for('static', filename='images/IA.png') }}" alt="IA">
+                    </div>
+                    <span class="button-label">IA</span>
+                    <div class="button-glow"></div>
+                </a>
+
+                <!-- Botón Space -->
+                <a href="/space" class="circular-button">
+                    <div class="button-circle">
+                        <img src="{{ url_for('static', filename='images/Space.png') }}" alt="Space">
+                    </div>
+                    <span class="button-label">Space</span>
+                    <div class="button-glow"></div>
+                </a>
+
+                <!-- Botón Inventor -->
+                <a href="/inventor" class="circular-button">
+                    <div class="button-circle">
+                        <img src="{{ url_for('static', filename='images/Inventor.png') }}" alt="Inventor">
+                    </div>
+                    <span class="button-label">Inventor</span>
+                    <div class="button-glow"></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Team -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Team</h2>
+            <p>Conoce al equipo detrás de esta increíble experiencia.</p>
+        </div>
+    </section>
+
+    <!-- Sección Blog -->
+    <section class="content-section alt-bg">
+        <div class="container">
+            <h2>Blog</h2>
+            <p>Últimas noticias y actualizaciones del mundo RizeWorld.</p>
+        </div>
+    </section>
+
+    <!-- Sección Case Study -->
+    <section class="content-section">
+        <div class="container">
+            <h2>Case Study</h2>
+            <p>Descubre casos de éxito y proyectos destacados.</p>
+        </div>
+    </section>
+
+</main>
+{% endblock %}
