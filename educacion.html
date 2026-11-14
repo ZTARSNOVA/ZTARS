@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educación | ZTARSNOVA</title>
+    <link rel="stylesheet" href="./static/css/style.css">
+</head>
+<body>
+
+    <!-- Barra Flotante -->
+    <nav class="floating-nav" id="floatingNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="./static/images/logo.png" alt="RizeWorld Logo">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#team">Team</a></li>
+                <li><a href="index.html#blog">Blog</a></li>
+                <li><a href="index.html#case-study">Case Study</a></li>
+            </ul>
+
+            <a href="#" class="nav-avatar" title="Iniciar Sesión">
+                <img src="./static/images/zee.png" alt="User Avatar">
+            </a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Menú">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+
+        <div class="nav-mobile-menu" id="navMobileMenu">
+            <ul class="nav-mobile-links">
+                <li><a href="index.html#about">About</a></li>
+                <li><a href="index.html#team">Team</a></li>
+                <li><a href="index.html#blog">Blog</a></li>
+                <li><a href="index.html#case-study">Case Study</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content" id="content">
+
+        <section class="content-section edu-hero">
+            <div class="container edu-hero-container">
+
+            </div>
+        </section>
+
+        <!-- ========== LOGROS (frasco) ========== -->
+        <section class="content-section alt-bg logros-section" id="logros">
+            <div class="container">
+                <div class="logros-header">
+                    <h2>Logros</h2>
+                    <span class="logros-hint">Desplázate o arrastra las piezas ✨</span>
+                </div>
+
+                <div class="jar-wrap">
+                    <div class="jar-lid"></div>
+                    <div class="jar-body">
+                        <canvas id="jar-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="./static/js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+    <script src="./static/js/logros.js"></script>
+</body>
+</html>
