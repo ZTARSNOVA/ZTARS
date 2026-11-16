@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spacock Invaders · Space · ZTARS - RizeWorld</title>
+    <meta name="description" content="Spacock Invaders: a mission trainer for junior astronauts (ages 7 to 12) built on real NASA data (DONKI and NeoWs).">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=VT323&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./static/css/style.css">
+    <link rel="stylesheet" href="./static/css/space.css">
+</head>
+<body class="space-page">
+
+    <!-- Barra de Navegación (igual al resto del sitio) -->
+    <nav class="floating-nav" id="floatingNav">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="./static/images/logo.png" alt="RizeWorld Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="educacion.html">Education</a></li>
+                <li><a href="space.html">Space</a></li>
+                <li><a href="#datos-nasa">NASA Data</a></li>
+            </ul>
+            <a href="#" id="navAvatar" class="nav-avatar" title="Sign in">
+                <img src="./static/images/zee.png" alt="User Avatar">
+            </a>
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+        <div class="nav-mobile-menu" id="navMobileMenu">
+            <ul class="nav-mobile-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="educacion.html">Education</a></li>
+                <li><a href="space.html">Space</a></li>
+                <li><a href="#datos-nasa">NASA Data</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="sp-main">
+
+        <header class="sp-header">
+            <p class="sp-kicker">NASA Space Apps · Build a Junior Astronaut Mission Trainer</p>
+            <h1>Spacock Invaders</h1>
+            <p>Ceece, Gigi and Uki need your help to survive in space. Every choice costs something:
+               more shields or more science? Oxygen now or energy later? Play in your browser, no downloads, no accounts.</p>
+        </header>
+
+        <!-- ===== Monitor retro (ventana reducida del juego) ===== -->
+        <div class="sp-monitor">
+            <div class="sp-monitor-bezel">
+                <div class="sp-stage" id="spStage">
+                    <div class="sp-game" id="game" tabindex="0" aria-label="Spacock Invaders game">
+
+                        <!-- ========== 0. ENCENDIDO ========== -->
+                        <section class="scr scr-boot active" id="scrBoot">
+                            <div class="boot-off" id="bootOff">
+                                <p class="boot-hint">Turn on the monitor to begin</p>
+                                <button class="power-btn" id="powerBtn" aria-label="Power on">
+                                    <span class="power-icon">⏻</span>
+                                </button>
+                                <span class="power-led" id="powerLed"></span>
+                            </div>
+                            <div class="boot-on hidden" id="bootOn">
+                                <pre class="boot-log" id="bootLog"></pre>
+                            </div>
+                        </section>
+
+                        <!-- ========== 1. TÍTULO ========== -->
+                        <section class="scr scr-title" id="scrTitle">
+                            <div class="nebula"></div>
+                            <div class="title-block">
+                                <div class="title-sub-top">MISSION TRAINER · JUNIOR ASTRONAUTS</div>
+                                <h2 class="title-logo">
+                                    <span class="t1">SPACOCK</span>
+                                    <span class="t2">INVADERS</span>
+                                </h2>
+                                <div class="title-crew">
+                                    <img src="./static/images/Ceece.png" alt="Ceece">
+                                    <img src="./static/images/Uki.png" alt="Uki" class="uki">
+                                    <img src="./static/images/Gigi.png" alt="Gigi">
+                                </div>
+                                <button class="btn-big" id="btnStart">START MISSION</button>
+                                <p class="title-data" id="titleData">Connecting to NASA…</p>
+                            </div>
+                            <div class="title-foot">© ZTARSNOVA · Data: NASA DONKI and NASA NeoWs</div>
+                        </section>
+
+                        <!-- ========== 2. MAPA DE RUTAS ========== -->
+                        <section class="scr scr-map" id="scrMap">
+                            <div class="scr-head">
+                                <span class="tag">ROUTE MAP</span>
+                                <h3>Where is the crew flying?</h3>
+                                <p>Farther = more science, but also more radiation and longer communication delays.</p>
+                            </div>
+                            <canvas id="mapCanvas" width="1140" height="230"></canvas>
+                            <div class="route-cards" id="routeCards"></div>
+                            <div class="map-weather" id="mapWeather"></div>
+                        </section>
+
+                        <!-- ========== 3. ROLES ========== -->
+                        <section class="scr scr-role" id="scrRole">
+                            <div class="scr-head">
+                                <span class="tag">PICK YOUR STATION</span>
+                                <h3>Which section do you want to run?</h3>
+                                <p>The crew (AI) will run the other two sections. Work as a team!</p>
+                            </div>
+                            <div class="role-cards">
+                                <button class="role-card" data-role="gigi">
+                                    <img src="./static/images/Gigi.png" alt="Gigi">
+                                    <span class="role-tag">COMBAT</span>
+                                    <strong>Gigi</strong>
+                                    <p>Fly the ship. Dodge asteroids and solar flares. Shooting uses energy.</p>
+                                    <small>Keys: ← → move · SPACE shoot · U hand over to Uki</small>
+                                </button>
+                                <button class="role-card" data-role="ceece">
+                                    <img src="./static/images/Ceece.png" alt="Ceece">
+                                    <span class="role-tag">DETECTION</span>
+                                    <strong>Ceece</strong>
+                                    <p>Read the radar and NASA data. Tell Gigi which route is safe and where the solar flare is coming.</p>
+                                    <small>Click the buttons · Keys 1, 2, 3 = safe route</small>
+                                </button>
+                                <button class="role-card" data-role="uki">
+                                    <img src="./static/images/Uki.png" alt="Uki">
+                                    <span class="role-tag">RESOURCES</span>
+                                    <strong>Uki <em>(the ship's AI)</em></strong>
+                                    <p>Share 10 ⚡ of solar energy and send oxygen. If Gigi goes blind, you fly!</p>
+                                    <small>Click + and − · Arrow keys to fly</small>
+                                </button>
+                            </div>
+                            <button class="btn-link" id="btnBackMap">← Change route</button>
+                        </section>
+
+                        <!-- ========== 4. MISIÓN (panel de control) ========== -->
+                        <section class="scr scr-mission" id="scrMission">
+
+                            <!-- Barra superior -->
+                            <div class="hud-top">
+                                <span class="tag tag-red">SPACOCK · MISSION CONTROL</span>
+                                <div class="route-progress">
+                                    <span id="rpFrom">🌍 Earth</span>
+                                    <div class="rp-bar"><div class="rp-fill" id="rpFill"></div><span class="rp-ship" id="rpShip">🚀</span></div>
+                                    <span id="rpTo">🌕 Moon</span>
+                                </div>
+                                <span class="mission-clock" id="missionClock">07:00</span>
+                                <span class="data-badge" id="badgeDonki" title="Source of the solar flares">DONKI</span>
+                                <span class="data-badge" id="badgeNeo" title="Source of the asteroids">NeoWs</span>
+                                <button class="hud-btn" id="btnPause" title="Pause (P)">❚❚</button>
+                                <button class="hud-btn" id="btnManual" title="Manual (M)">📖</button>
+                                <button class="hud-btn" id="btnSound" title="Sound">🔊</button>
+                            </div>
+
+                            <!-- DETECCIÓN · Ceece -->
+                            <div class="panel panel-det" id="panelCeece" data-sec="ceece">
+                                <div class="panel-head">
+                                    <img src="./static/images/Ceece.png" alt="">
+                                    <span class="tag">DETECTION</span><b>Ceece</b>
+                                    <span class="who" id="whoCeece">AI</span>
+                                </div>
+                                <canvas id="radarCanvas" width="284" height="170"></canvas>
+                                <div class="sensor-table" id="sensorTable"></div>
+                                <div class="sw-box" id="swBox"></div>
+                                <div class="ctrl-row">
+                                    <span class="ctrl-label">Safe route</span>
+                                    <button class="cbtn" data-act="safe" data-lane="0">LEFT</button>
+                                    <button class="cbtn" data-act="safe" data-lane="1">MID</button>
+                                    <button class="cbtn" data-act="safe" data-lane="2">RIGHT</button>
+                                </div>
+                                <div class="ctrl-row">
+                                    <span class="ctrl-label">☀ Alert</span>
+                                    <button class="cbtn warn" data-act="flare" data-lane="0">LEFT</button>
+                                    <button class="cbtn warn" data-act="flare" data-lane="1">MID</button>
+                                    <button class="cbtn warn" data-act="flare" data-lane="2">RIGHT</button>
+                                </div>
+                                <div class="ctrl-row">
+                                    <button class="cbtn req" data-act="req" data-res="en">Ask ⚡</button>
+                                    <button class="cbtn req" data-act="req" data-res="o2">Ask O₂</button>
+                                    <button class="cbtn ghost" data-act="manual" data-tab="ceece">📖 How to read</button>
+                                </div>
+                                <div class="panel-dark" id="darkCeece"><span></span></div>
+                            </div>
+
+                            <!-- COMBATE · Gigi -->
+                            <div class="panel panel-cmb" id="panelGigi" data-sec="gigi">
+                                <div class="panel-head">
+                                    <img src="./static/images/Gigi.png" alt="">
+                                    <span class="tag">COMBAT</span><b>Gigi</b>
+                                    <span class="who" id="whoGigi">AI</span>
+                                    <span class="pilot-chip" id="pilotChip"></span>
+                                </div>
+                                <canvas id="gameCanvas" width="560" height="430"></canvas>
+                                <div class="ctrl-row cmb-ctrl">
+                                    <button class="cbtn" data-act="move" data-dir="-1" aria-label="Left">◀</button>
+                                    <button class="cbtn fire" data-act="fire">SHOOT (−⚡)</button>
+                                    <button class="cbtn" data-act="move" data-dir="1" aria-label="Right">▶</button>
+                                    <button class="cbtn req" data-act="req" data-res="en">Ask ⚡</button>
+                                    <button class="cbtn req" data-act="req" data-res="o2">Ask O₂</button>
+                                    <button class="cbtn deleg" data-act="delegate">Hand over to Uki (U)</button>
+                                </div>
+                                <div class="panel-dark" id="darkGigi"><span></span></div>
+                            </div>
+
+                            <!-- RECURSOS · Uki -->
+                            <div class="panel panel-res" id="panelUki" data-sec="uki">
+                                <div class="panel-head">
+                                    <img src="./static/images/Uki.png" alt="">
+                                    <span class="tag">RESOURCES</span><b>Uki</b>
+                                    <span class="who" id="whoUki">AI</span>
+                                </div>
+                                <div class="budget">
+                                    <div class="budget-title">☀ 10 solar ⚡ · free → 🔋: <b id="budgetLeft">0</b></div>
+                                    <div class="budget-rows" id="budgetRows"></div>
+                                </div>
+                                <div class="reserves">
+                                    <div class="res"><span>🔋 Battery</span><div class="bar"><i id="barBattery"></i></div><em id="txtBattery">0</em></div>
+                                    <div class="res"><span>🫧 O₂ tank</span><div class="bar o2"><i id="barTank"></i></div><em id="txtTank">0</em></div>
+                                </div>
+                                <div class="sub-title">Requests</div>
+                                <div class="requests" id="requests"><p class="muted">No requests</p></div>
+                                <div class="sub-title">Send package (+25)</div>
+                                <div class="send-grid" id="sendGrid">
+                                    <span>Gigi</span><button class="cbtn" data-act="send" data-to="gigi" data-res="en">⚡</button><button class="cbtn" data-act="send" data-to="gigi" data-res="o2">O₂</button>
+                                    <span>Ceece</span><button class="cbtn" data-act="send" data-to="ceece" data-res="en">⚡</button><button class="cbtn" data-act="send" data-to="ceece" data-res="o2">O₂</button>
+                                    <span>Uki</span><button class="cbtn" data-act="send" data-to="uki" data-res="en">⚡</button><button class="cbtn" data-act="send" data-to="uki" data-res="o2">O₂</button>
+                                </div>
+                                <div class="takeover" id="takeover"></div>
+                                <div class="panel-dark" id="darkUki"><span></span></div>
+                            </div>
+
+                            <!-- Barra inferior: tripulación y misión -->
+                            <div class="hud-bottom">
+                                <div class="crew-cards" id="crewCards"></div>
+                                <div class="mission-stats">
+                                    <div class="stat"><span>Hull</span><b id="statHull">♥♥♥♥♥</b></div>
+                                    <div class="stat dose"><span>Radiation dose</span>
+                                        <div class="bar rad"><i id="barDose"></i></div>
+                                        <b id="statDose">0.0 mSv</b><small>mission limit 150</small></div>
+                                    <div class="stat"><span>Science</span><b id="statSci">0</b></div>
+                                </div>
+                                <div class="mission-log" id="missionLog"></div>
+                            </div>
+
+                            <!-- Ruleta de secciones -->
+                            <div class="overlay roulette hidden" id="ovRoulette">
+                                <div class="roulette-box">
+                                    <p>ASTEROID HIT! Which section loses power?</p>
+                                    <div class="roulette-items">
+                                        <div data-sec="gigi"><img src="./static/images/Gigi.png" alt=""><span>COMBAT</span></div>
+                                        <div data-sec="ceece"><img src="./static/images/Ceece.png" alt=""><span>DETECTION</span></div>
+                                        <div data-sec="uki"><img src="./static/images/Uki.png" alt=""><span>RESOURCES</span></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Alertas grandes -->
+                            <div class="big-alert hidden" id="bigAlert"></div>
+                        </section>
+
+                        <!-- ========== MANUAL (pausa) ========== -->
+                        <div class="overlay manual hidden" id="ovManual">
+                            <div class="manual-box">
+                                <div class="manual-head">
+                                    <span class="tag">CREW MANUAL · GAME PAUSED</span>
+                                    <button class="hud-btn" id="btnCloseManual">✕</button>
+                                </div>
+                                <div class="manual-tabs" id="manualTabs"></div>
+                                <div class="manual-body" id="manualBody"></div>
+                            </div>
+                        </div>
+
+                        <!-- ========== PAUSA ========== -->
+                        <div class="overlay pause hidden" id="ovPause">
+                            <div class="pause-box">
+                                <h3>PAUSED</h3>
+                                <button class="btn-big small" id="btnResume">Resume</button>
+                                <button class="btn-link" id="btnPauseManual">📖 Open manual</button>
+                                <button class="btn-link" id="btnQuit">Quit mission</button>
+                            </div>
+                        </div>
+
+                        <!-- ========== REPORTE FINAL ========== -->
+                        <div class="overlay end hidden" id="ovEnd">
+                            <div class="end-box" id="endBox"></div>
+                        </div>
+
+                        <div class="crt-lines"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="sp-monitor-base">
+                <span class="brand">ZTARS·TRON</span>
+                <span class="led" id="monitorLed"></span>
+            </div>
+            <p class="rotate-hint">📱 Turn your phone sideways to play better</p>
+        </div>
+
+        <!-- ===== Explicación para jueces / docentes ===== -->
+        <section class="sp-about" id="datos-nasa">
+            <h2>What real NASA data does the game use?</h2>
+            <div class="about-grid">
+                <article>
+                    <h3>☀ NASA DONKI · Solar flares (FLR)</h3>
+                    <p>Every solar storm in the game is a real solar flare. When the page opens, the game asks DONKI for the last 45 days
+                       of flares. A flare's class (C, M or X) decides how much radiation the storm carries, how many lanes it covers and
+                       how likely it is to knock out the radio, just like real radio blackouts.
+                       If DONKI doesn't answer, the game uses an archive of real Solar Cycle 25 flares (for example the X9.0 from October 3, 2024)
+                       and the screen says <b>ARCHIVE</b> instead of <b>LIVE</b>.</p>
+                </article>
+                <article>
+                    <h3>☄ NASA NeoWs · Near-Earth asteroids</h3>
+                    <p>The asteroids carry the names, sizes and speeds of real asteroids passing near Earth this week.
+                       Where they appear in the game is made up for play: <b>none of them is going to hit Earth</b>.
+                       If NeoWs doesn't answer, the game uses famous asteroids like Apophis, Bennu or Dimorphos.</p>
+                </article>
+                <article>
+                    <h3>📏 Real numbers behind the rules</h3>
+                    <ul>
+                        <li>Dose on the Space Station: ~0.2–0.5 mSv per day (NASA).</li>
+                        <li>NASA's radiation limit for an astronaut's whole career: 600 mSv.</li>
+                        <li>One chest X-ray: ~0.1 mSv.</li>
+                        <li>Light delay Earth–Moon: ~1.3 s one way.</li>
+                        <li>Flare classes: each letter (B → C → M → X) is 10 times stronger.</li>
+                    </ul>
+                </article>
+                <article>
+                    <h3>⚖ No choice is free</h3>
+                    <p>Uki shares 10 ⚡ of solar energy between life support, shields, comms and science; whatever is left charges the battery.
+                       More shields = less science. Shooting = less energy for combat. Flying for Gigi = uses battery.
+                       At the end, the report shows what each choice cost you.</p>
+                </article>
+            </div>
+            <p class="about-note">The game squeezes time: 1 second of game ≈ 1 hour of mission. Sources:
+                <a href="https://api.nasa.gov" target="_blank" rel="noopener">api.nasa.gov</a> ·
+                <a href="https://kauai.ccmc.gsfc.nasa.gov/DONKI/" target="_blank" rel="noopener">DONKI (NASA CCMC)</a> ·
+                <a href="https://ntrs.nasa.gov/citations/20250006168" target="_blank" rel="noopener">NASA NTRS – ISS dose</a>.</p>
+        </section>
+    </main>
+
+    <script src="./static/js/main.js"></script>
+    <script src="./static/js/space-data.js"></script>
+    <script src="./static/js/space.js"></script>
+</body>
+</html>
