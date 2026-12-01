@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS &amp; IA · Fix the Bill Before Customers Leave · ZTARS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --navy:#1F2A5E; --navy-2:#2A3670; --orange:#FF8A00; --blue:#3BA0F0; --red:#F25B5B;
+  --yellow:#FFC83D; --lime:#A6E23A; --card:#DCE9F8; --peach:#FFF1DE; --gray:#8E93A8;
+  --text:#2B2F45; --muted:#5D6380; --line:#E4E8F2; --bg:#FFFFFF; --green:#6CC24A;
+  --radius:10px; --shadow:0 4px 18px rgba(31,42,94,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+html,body{overflow-x:hidden}
+body{font-family:'Lato',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px}
+a{color:var(--blue)}
+code{font-family:'Courier Prime',ui-monospace,monospace;background:#F1F4FA;padding:1px 5px;border-radius:4px;font-size:.92em;color:var(--navy)}
+strong{color:var(--navy)}
+
+/* ---------- Top nav ---------- */
+.topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:900;letter-spacing:.5px;white-space:nowrap}
+.brand .star{color:var(--orange);font-size:30px;line-height:0;font-family:Arimo,sans-serif;font-weight:700;transform:translateY(5px)}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:20px;white-space:nowrap;transition:.2s}
+.navlinks a:hover{background:var(--card);color:var(--navy)}
+.navlinks a.active{background:var(--navy);color:#fff}
+.back{font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:var(--orange);padding:8px 16px;border-radius:20px;white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--orange);width:0}
+
+/* ---------- Hero (slide 1) ---------- */
+.hero{position:relative;overflow:hidden;min-height:640px;display:grid;grid-template-columns:1fr 420px;max-width:100%}
+.hero-left{position:relative;padding:48px 0 0 max(24px,calc((100vw - 1240px)/2 + 24px));display:flex;flex-direction:column}
+.pill-peach{display:inline-block;background:var(--peach);color:var(--orange);font-family:Arimo,sans-serif;font-weight:700;font-size:20px;padding:14px 26px;border-radius:12px;align-self:flex-start;min-width:min(520px,90%)}
+.hero h1{font-family:Arimo,sans-serif;font-size:clamp(38px,5vw,60px);line-height:1.1;color:var(--navy);margin-top:70px;max-width:560px}
+.hero .sub{font-size:20px;margin-top:12px;color:var(--text)}
+.pill-lime{display:inline-block;background:var(--lime);color:var(--navy);font-family:'Courier Prime',monospace;font-size:17px;padding:8px 28px;border-radius:30px;margin-top:22px;align-self:flex-start}
+.hero-yellow{background:var(--yellow);margin-top:24px;margin-left:calc(-1 * max(24px,calc((100vw - 1240px)/2 + 24px)));padding:28px 0 36px max(24px,calc((100vw - 1240px)/2 + 24px));position:relative;flex:1;margin-right:-60px}
+.hero-yellow h3{color:var(--blue);font-style:italic;font-family:Arimo,sans-serif;font-size:28px}
+.hero-yellow p{font-size:15px;margin-top:8px;color:var(--text)}
+.hero-arrow{position:absolute;right:120px;bottom:40px;width:72px;height:72px;border-radius:50%;background:var(--blue);border:4px solid #fff;display:grid;place-items:center;text-decoration:none;box-shadow:var(--shadow);transition:.2s}
+.hero-arrow:hover{transform:translateY(3px)}
+.hero-arrow svg{width:28px;height:28px}
+.hero-right{position:relative;background:linear-gradient(90deg,transparent 0 33%,var(--blue) 33%)}
+.big-ast{position:absolute;left:-130px;top:120px;font-family:Arimo,sans-serif;font-weight:700;color:var(--orange);font-size:240px;line-height:1;user-select:none;z-index:2}
+.phone{position:absolute;left:0;top:90px;width:300px;height:500px;background:var(--navy);border-radius:26px;padding:16px;z-index:3;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.phone .screen{background:#DCE9F8;width:100%;height:100%;border-radius:14px;padding:30px 22px;display:flex;flex-direction:column}
+.phone .label{font-family:'Courier Prime',monospace;font-weight:700;color:var(--navy);font-size:14px;letter-spacing:1px}
+.phone .num{color:var(--red);font-family:Arimo,sans-serif;font-weight:700;font-size:46px;margin-top:22px;line-height:1}
+.phone .cap{font-size:12px;margin-top:8px}
+.phone .bars{flex:1;display:flex;align-items:flex-end;gap:14px;padding-top:20px}
+.phone .bars span{flex:1;border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* ---------- Sections ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+section.part{padding:80px 0 30px;border-top:1px solid var(--line)}
+.part-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.part-num{font-family:'Courier Prime',monospace;font-weight:700;color:var(--orange);font-size:15px;letter-spacing:1px}
+.part-title{font-family:Arimo,sans-serif;font-size:clamp(28px,3.4vw,40px);color:var(--navy);line-height:1.15}
+.part-lead{color:var(--muted);max-width:820px;margin-bottom:30px}
+
+.slide{position:relative;margin:34px 0;padding:6px 0 10px}
+.slide-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-right:70px}
+.slide-icon{flex:0 0 46px;height:46px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.slide-icon svg{width:22px;height:22px}
+.slide-head h3{font-family:Arimo,sans-serif;font-size:clamp(20px,2.2vw,27px);color:var(--navy);line-height:1.2}
+.slide-head .ref{font-family:'Courier Prime',monospace;font-size:13px;color:var(--orange);display:block;font-weight:700}
+.ast{position:absolute;right:0;top:-4px;font-family:Arimo,sans-serif;font-weight:700;color:var(--orange);font-size:84px;line-height:.8;user-select:none}
+.ast.red{color:var(--red)}
+
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.g-6-4{grid-template-columns:1.45fr 1fr} .g-4-6{grid-template-columns:1fr 1.45fr}
+@media(max-width:960px){.g2,.g3,.g4,.g-6-4,.g-4-6{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-right{min-height:560px;background:linear-gradient(180deg,transparent 0 20%,var(--blue) 20%)}.phone{left:50%;transform:translateX(-50%);top:40px}.big-ast{left:10px;top:0;font-size:160px}.hero-yellow{margin-right:-24px;padding-right:24px}.hero-arrow{position:static;display:grid;margin-top:16px}.hero-left{padding-right:24px}}
+@media(max-width:640px){.g4{grid-template-columns:1fr 1fr}}
+
+.stat{background:var(--card);border-radius:var(--radius);padding:22px 22px 18px}
+.stat .v{font-family:Arimo,sans-serif;font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.1}
+.stat .d{font-size:14px;margin-top:10px;color:var(--text)}
+.c-red{color:var(--red)} .c-blue{color:var(--blue)} .c-orange{color:var(--orange)} .c-navy{color:var(--navy)} .c-gray{color:var(--gray)} .c-green{color:var(--green)}
+
+.wcard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.wcard h4{color:var(--navy);font-size:17px;margin-bottom:6px}
+.icard{display:flex;gap:16px;align-items:flex-start}
+.ibubble{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center}
+.ibubble svg{width:28px;height:28px}
+.bg-orange{background:var(--orange)} .bg-red{background:var(--red)} .bg-blue{background:var(--blue)} .bg-yellow{background:var(--yellow)} .bg-navy{background:var(--navy)}
+
+.dark{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px}
+.dark strong,.dark h4{color:#fff}
+.dark p,.dark li{color:#E3E8F7}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:12px;padding:5px 18px;border-radius:20px;margin-bottom:14px}
+.dark .huge{font-family:Arimo,sans-serif;font-weight:700;color:var(--orange);font-size:clamp(48px,6vw,72px);line-height:1;margin:22px 0 10px}
+.dark .accent{color:var(--orange);font-weight:700}
+.dark ul{padding-left:20px}
+.dark code{background:rgba(255,255,255,.12);color:#fff}
+
+.chart-box{background:#fff;border-radius:var(--radius);padding:12px 8px 6px;position:relative}
+.chart-title{text-align:center;font-size:14px;color:var(--text);margin-bottom:4px}
+.chart-h{position:relative;height:340px}
+.chart-h.sm{height:260px} .chart-h.lg{height:400px}
+.note{font-size:12.5px;color:var(--gray);margin-top:10px}
+.callout{background:var(--navy);color:#fff;border-radius:8px;padding:12px 16px;font-weight:700;font-size:14px;margin-top:12px}
+
+.prose{max-width:900px}
+.prose p{margin:10px 0}
+.prose ul,.prose ol{padding-left:22px;margin:10px 0}
+.prose li{margin:6px 0}
+.quote{border-left:5px solid var(--orange);background:var(--peach);padding:16px 22px;border-radius:0 var(--radius) var(--radius) 0;margin:18px 0;font-size:17px;color:var(--navy);font-weight:700}
+.note-box{border:1px dashed var(--blue);background:#F3F8FE;padding:14px 18px;border-radius:var(--radius);font-size:14.5px;margin:16px 0}
+
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;margin:12px 0;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+table.t th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px;font-weight:700;font-size:13px}
+table.t td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:#F8FAFD}
+table.t tr.hl td{background:#FFF1DE !important;font-weight:700}
+.tbl-scroll{overflow-x:auto}
+.src{font-size:12px;color:var(--gray);font-style:italic}
+
+details.code{margin:12px 0;background:#0F1636;border-radius:var(--radius);overflow:hidden}
+details.code summary{cursor:pointer;padding:10px 16px;color:#C9D4FF;font-family:'Courier Prime',monospace;font-size:13px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+details.code summary::before{content:'▸';color:var(--orange);transition:.2s}
+details.code[open] summary::before{transform:rotate(90deg)}
+details.code pre{padding:4px 18px 16px;color:#E8ECFF;font-family:'Courier Prime',monospace;font-size:13px;line-height:1.5;overflow-x:auto}
+pre .k{color:#FF9F43} pre .s{color:#A6E23A} pre .c{color:#7B86B5;font-style:italic}
+
+.sub-h{font-family:Arimo,sans-serif;color:var(--navy);font-size:20px;margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.sub-h::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--orange);flex:0 0 10px}
+
+/* pipeline (slide 9) */
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;align-items:start;gap:10px;text-align:center}
+.pipe .step .ibubble{margin:0 auto 12px;width:70px;height:70px;flex-basis:70px}
+.pipe .step h4{color:var(--navy);font-size:16px}
+.pipe .step p{font-size:13px;color:var(--muted)}
+.pipe .arrow{font-size:34px;color:var(--gray);margin-top:14px}
+@media(max-width:820px){.pipe{grid-template-columns:1fr}.pipe .arrow{transform:rotate(90deg);margin:0}}
+
+/* timeline (slide 15) */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;margin-top:10px}
+.timeline::before{content:'';position:absolute;top:14px;left:20px;right:20px;border-top:2px dashed #B9C0D6}
+.tl .dot{width:30px;height:30px;border-radius:50%;position:relative;z-index:1}
+.tl .when{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:12px;padding:3px 18px;border-radius:14px;margin:14px 0 8px}
+.tl h4{color:var(--navy)} .tl p{font-size:13.5px;color:var(--muted)}
+@media(max-width:820px){.timeline{grid-template-columns:1fr 1fr}.timeline::before{display:none}}
+
+/* decision grid */
+.dgrid{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:6px;overflow:hidden}
+.dgrid th{background:var(--red);color:#fff;padding:9px;font-size:13px}
+.dgrid td{padding:9px;text-align:center;border:1px solid #fff;font-weight:700}
+.dgrid td:first-child{background:#fff;color:var(--navy)}
+.pos{background:#DDF1D2;color:#2E7D1F} .neg{background:#FDE0E0;color:#C23B3B} .mid{background:#FFF3C9;color:#9A6B00}
+
+/* hypotheses verdicts */
+.verdict{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:var(--radius);padding:16px}
+.verdict .ibubble{flex-basis:46px;height:46px}
+.verdict h4{color:var(--navy);font-size:14.5px}
+.verdict p{font-size:13px}
+
+.risk{background:var(--card);border-radius:var(--radius);padding:18px;display:flex;gap:14px}
+.risk h4{color:var(--navy);font-size:14.5px}
+.risk p{font-size:13px;color:var(--muted)}
+
+.mathbox{background:#F6F8FD;border-radius:var(--radius);padding:16px 18px;overflow-x:auto;margin:12px 0}
+.refs p{font-size:13.5px;margin:8px 0;padding-left:28px;text-indent:-28px;word-break:break-word}
+footer{background:var(--lime);margin-top:70px}
+footer .inner{max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;justify-content:space-between;font-size:13px;color:var(--navy);font-weight:700;flex-wrap:wrap;gap:10px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}.phone .bars span{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ======= NAV ======= -->
+<nav class="topnav">
+  <div class="inner">
+    <a class="brand" href="/"><span class="star">*</span> ZTARS · DS &amp; IA</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#summary">Summary</a>
+      <a href="#s1">1 · Market</a>
+      <a href="#s2">2 · Data</a>
+      <a href="#s3">3 · EDA</a>
+      <a href="#s4">4 · Problem</a>
+      <a href="#s5">5 · Preprocessing</a>
+      <a href="#s6">6 · Features</a>
+      <a href="#s7">7 · Model</a>
+      <a href="#s8">8 · Evaluation</a>
+      <a href="#s9">9 · Proposal</a>
+      <a href="#s10">10 · Conclusion</a>
+    </div>
+    <a class="back" href="/">← Home</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<!-- ======= HERO (slide 1) ======= -->
+<header class="hero">
+  <div class="hero-left">
+    <span class="pill-peach">Customer Churn Retention Proposal</span>
+    <h1>Fix the Bill Before Customers Leave</h1>
+    <p class="sub">A data-driven retention proposal for Company A</p>
+    <span class="pill-lime">Data Science · Telecom</span>
+    <div class="hero-yellow">
+      <h3>GCI World 2026</h3>
+      <p>Final Assignment · Camila Zúñiga (ZTARSNOVA)</p>
+      <p>November 2026</p>
+      <a class="hero-arrow" href="#summary" aria-label="Start">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="big-ast">*</div>
+    <div class="phone">
+      <div class="screen">
+        <div class="label">BILL SHOCK</div>
+        <div class="num" id="heroNum">70%</div>
+        <div class="cap">churn in the top 30% by risk</div>
+        <div class="bars">
+          <span style="height:22%;background:var(--blue);animation-delay:.1s"></span>
+          <span style="height:38%;background:var(--blue);animation-delay:.25s"></span>
+          <span style="height:62%;background:var(--orange);animation-delay:.4s"></span>
+          <span style="height:88%;background:var(--red);animation-delay:.55s"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======= EXECUTIVE SUMMARY (slide 2) ======= -->
+<section class="part" id="summary" style="border-top:none">
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">Executive summary</span>Unpredictable bills drive churn: test a low-cost fix first</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div class="grid" style="gap:26px">
+        <div class="icard"><div class="ibubble bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2h9l4 4v16H6z"/><path d="M12 9v8M14.5 10.5c0-1-1-1.5-2.5-1.5s-2.5.6-2.5 1.7c0 2.5 5 1.3 5 3.8 0 1.1-1 1.7-2.5 1.7s-2.5-.6-2.5-1.5"/></svg></div>
+          <div><h4 class="c-navy">Who: high-overage customers without a spending limit</h4><p style="font-size:14px">21% of customers and 32% of revenue; churn 55.0% vs 49.6% on average</p></div></div>
+        <div class="icard"><div class="ibubble bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 16l4-4 3 3 5-6M15 9h3v3"/></svg></div>
+          <div><h4 class="c-navy">Why: the bill is hard to predict</h4><p style="font-size:14px">Without a limit, churn rises from 47.9% to 57.0% as overage grows as a share of the bill</p></div></div>
+        <div class="icard"><div class="ibubble bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <div><h4 class="c-navy">How: target with the model</h4><p style="font-size:14px">The 30% with the highest predicted risk churn at 70.4%; a simple overage rule finds only 55.6%</p></div></div>
+      </div>
+      <div class="dark">
+        <span class="tag">The proposal</span>
+        <p>A 3-month A/B pilot: usage alerts + an optional spending limit for the 30% highest-risk customers in the segment</p>
+        <div class="huge">≈10%</div>
+        <p style="font-size:14px">churn reduction needed to break even; the model estimates 10.4%</p>
+        <p class="accent" style="margin-top:22px">Scale only if the pilot proves it</p>
+        <p style="font-size:14px;margin-top:6px">Maximum pilot exposure ≈ 14K per 100,000 customers</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="prose reveal" style="margin-top:40px">
+    <p>This page presents the full final assignment of <strong>GCI World 2026 September</strong>. The dataset comes from <strong>Company A</strong>, an anonymous telecommunications service provider, and contains historical customer information across two linked tables (<code>Client.csv</code>, <code>Record.csv</code>). The task is to analyze this data and build a machine learning model whose results support a specific business proposal, not to build the best possible model.</p>
+    <p><strong>Focus:</strong> whether customers whose bill is dominated by overage, and who have no spending limit, churn more, and whether offering them usage alerts and an optional spending limit would retain more revenue than it costs.</p>
+    <div class="note-box"><strong>Acknowledgement.</strong> The exploratory data analysis techniques used in section 3 (univariate and bivariate analysis, outlier detection, missing-data diagnosis, dimensionality reduction and feature engineering) follow the methods taught in the course <em>Análisis Exploratorio de Datos I</em> at Universidad San Ignacio de Loyola (Vargas, 2026). Some code was adapted from the course materials. Generative AI tools were used to brainstorm ideas (Alibaba Cloud, 2026) and to assist with code, drafting of explanations and review of the analysis (Anthropic, 2026). The analytical decisions, the execution of the analysis on this dataset and the final interpretations are my own.</div>
+  </div>
+</section>
+
+<!-- ======= 1. INTRODUCTION & MARKET ======= -->
+<section class="part" id="s1">
+  <div class="part-head reveal"><span class="part-num">SECTION 01</span></div>
+  <h2 class="part-title reveal">Introduction &amp; Market Analysis</h2>
+
+  <h3 class="sub-h reveal">1.1 Company context</h3>
+  <div class="prose reveal">
+    <p><em>Company A</em> is a wireless telecommunications operator. It has usage and billing data on 100,000 customers but no in-house machine learning capability. It cannot anticipate which customers are about to leave, why, or which action would keep them at a reasonable cost.</p>
+    <p>As is typical when a company commissions a business proposal, the starting point is vague: "we need to improve retention and margins". Our first job is to turn that concern into a concrete, measurable question.</p>
+    <div class="quote">Which high-overage customers are most likely to leave in the next 1–2 months (the <code>churn</code> flag: leaving 31–60 days after the observation date), and is offering them usage alerts and an optional spending limit worth more than the revenue it gives up?</div>
+    <p><strong>Why this question.</strong> Company A sells fixed-price plans and charges <strong>overage</strong> when customers exceed their allowance. In mature mobile markets, customers increasingly question whether they get value for what they pay (Simon-Kucher &amp; Partners, 2026), and unexpected charges ("bill shock") are a known source of dissatisfaction in the industry (FCC, 2010). In a saturated market such as Peru's, where growth depends on not losing customers to competitors, a bill the customer cannot predict is a risk the company can act on.</p>
+  </div>
+
+  <div class="grid g4 reveal" style="margin-top:18px">
+    <div class="stat"><div class="v c-orange">H1</div><div class="d"><strong>Unpredictable bills drive churn:</strong> the larger the share of the bill that is overage, the higher the churn.</div></div>
+    <div class="stat"><div class="v c-red">H2</div><div class="d"><strong>A spending limit protects against churn:</strong> customers who can cap their spending leave less.</div></div>
+    <div class="stat"><div class="v c-blue">H3</div><div class="d"><strong>The customers at risk are high-value,</strong> so losing them has a large revenue impact.</div></div>
+    <div class="stat"><div class="v c-navy">H4</div><div class="d"><strong>Churn risk within this group is uneven,</strong> so a model can target the offer better than a simple rule.</div></div>
+  </div>
+  <div class="note-box reveal"><strong>Note on the data:</strong> Company A's dataset does not come from the Peruvian market. The regions are U.S. areas and the usage is mainly voice with overage charges. We treat it as representative of postpaid mobile customer behavior and use Peru as the reference market to size the problem and the opportunity.</div>
+
+  <!-- slide 3 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">1.2 Why this market matters</span>Growth now means winning rivals' customers</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-4-6">
+      <div class="grid g2">
+        <div class="stat"><div class="v c-red">39.4M</div><div class="d">active mobile lines in Peru (Q1 2026)</div></div>
+        <div class="stat"><div class="v c-blue">+2.85%</div><div class="d">line growth year on year: a saturated market</div></div>
+        <div class="stat"><div class="v c-orange">6.6M</div><div class="d">lines switched operator in 2025, a 6-year high</div></div>
+        <div class="stat"><div class="v c-red">78%</div><div class="d">of ported lines were postpaid (May 2026)</div></div>
+      </div>
+      <div class="chart-box"><div class="chart-title">Net portability, H1 2026 (lines won − lost)</div><div class="chart-h"><canvas id="chPort"></canvas></div></div>
+    </div>
+    <p class="src" style="margin-top:10px">Sources: OSIPTEL (2026a, 2026b); Forbes Perú (2026); Gestión (2026)</p>
+  </div>
+
+  <div class="grid g2 reveal">
+    <div class="prose">
+      <h4 class="c-navy" style="margin-bottom:6px">Reference market: mobile telephony in Peru</h4>
+      <p>At the end of Q1 2026, Peru had <strong>39.4 million active mobile lines</strong> (lines with traffic in the previous three months), growing only <strong>2.85%</strong> year on year. Four operators hold virtually the entire market (OSIPTEL, 2026a).</p>
+      <p>Contract lines (postpaid and control) reached <strong>20.59 million</strong>, up 12.37% year on year: the most valuable segment, and the one closest to Company A's customers, keeps growing. In 2025, the telecom sector earned PEN 21,772 million; Claro led with PEN 6,969 million (about a third of the market), followed by Integratel Perú, Movistar's operating company, with PEN 5,262 million (24.2%) (DPL News, 2026).</p>
+    </div>
+    <div>
+      <table class="t"><tr><th>Operator</th><th>Share of active mobile lines (Q1 2026)</th></tr>
+        <tr><td>Claro</td><td>33.35%</td></tr><tr><td>Bitel</td><td>24.01%</td></tr><tr><td>Entel</td><td>22.54%</td></tr><tr><td>Movistar</td><td>19.81%</td></tr><tr><td>MVNOs (combined)</td><td>0.29%</td></tr></table>
+      <p class="src">Source: OSIPTEL (2026a).</p>
+    </div>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:20px">
+    <div class="wcard prose">
+      <h4>A saturated market: growth comes from taking customers from competitors</h4>
+      <p>With line growth this low, market shares shift mainly through customers switching operators. Between Q1 2025 and Q1 2026, Entel rose from 18.75% to 22.54% share, while Movistar fell from 26.13% to 19.81% (Reusche, 2026). The main mechanism is <strong>mobile number portability</strong>:</p>
+      <ul>
+        <li>In 2025, <strong>more than 6.6 million lines</strong> switched operator, the highest figure in six years; <strong>71.1%</strong> were postpaid (Forbes Perú, 2026).</li>
+        <li>The pace continues in 2026: <strong>4.22 million lines</strong> were ported between January and August, and August set a record for postpaid portability since 2014 (El Peruano, 2026). In October alone, <strong>551,596 lines</strong> were ported (TeleSemana, 2026).</li>
+        <li>The most valuable customers are the ones moving: in May 2026, <strong>78%</strong> of ported lines were postpaid (OSIPTEL, 2026b).</li>
+      </ul>
+    </div>
+    <div class="wcard prose">
+      <h4>New competitive dynamics</h4>
+      <p>In November 2026, Millicom (Tigo brand) agreed to acquire 100% of Entel Perú and Americatel Perú for USD 1,714 million in enterprise value (Millicom, 2026), adding more than 10 million customers (Señal News, 2026). A change of ownership usually brings aggressive commercial strategies, which raises churn risk across the market.</p>
+      <h4 style="margin-top:14px">Retaining costs less than acquiring</h4>
+      <p>A widely cited reference holds that acquiring a new customer costs between 5 and 25 times more than retaining one (Gallo, 2014). It is a rule of thumb rather than a precise measurement, but the direction holds in telecoms, where acquisition involves handset subsidies, commissions and portability offers.</p>
+    </div>
+  </div>
+
+  <!-- slide 4 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">Value perception and unpredictable bills</span>Customers question what they pay for</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div class="grid g2">
+        <div class="stat"><div class="v c-red">~1/3</div><div class="d">of mobile customers are actively considering switching (35 markets, 2026)</div></div>
+        <div class="stat"><div class="v c-blue">~50%</div><div class="d">question the value of what they pay for their plan</div></div>
+        <div class="stat"><div class="v c-orange">1 in 6</div><div class="d">U.S. mobile users had "bill shock": an unexpected jump in the monthly bill</div></div>
+        <div class="stat"><div class="v c-red">97%</div><div class="d">of U.S. customers covered by free overage alerts since the 2011 industry agreement</div></div>
+      </div>
+      <div class="dark">
+        <span class="tag">What it means for Company A</span>
+        <ul style="list-style:none;padding:0">
+          <li style="margin:10px 0">An unpredictable bill is a reason to switch that the company <span class="accent">can control</span>, unlike competitor offers</li>
+          <li style="margin:10px 0">Usage alerts and spending limits are established, low-cost tools</li>
+          <li style="margin:10px 0"><span class="accent">Open question:</span> do they cut churn enough to pay for the overage revenue they give up?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="src" style="margin-top:10px">Sources: Simon-Kucher &amp; Partners (2026); Federal Communications Commission [FCC] (2010); CNN Money (2011)</p>
+  </div>
+
+  <div class="grid g2 reveal">
+    <div class="prose">
+      <ul>
+        <li>Operators are struggling to justify what customers pay: in a 2026 study across 35 markets, about a third of customers were actively considering switching, and nearly half questioned the value of what they pay for. The study recommends <strong>predictive churn models and proactive plan optimization</strong> (Simon-Kucher &amp; Partners, 2026).</li>
+        <li>Price changes show up in churn quickly: after a series of price increases, T-Mobile's postpaid churn rose to 1.09% in Q3 2026, above Verizon (0.94%) and AT&amp;T (0.92%) (Android Headlines, 2026).</li>
+        <li><strong>"Bill shock"</strong> is a documented industry problem. An FCC survey found that one in six mobile users, about 30 million people, had experienced it (FCC, 2010). In 2011, carriers serving about 97% of U.S. customers committed to free alerts (CNN Money, 2011). <strong>Usage alerts are an established, low-cost practice.</strong></li>
+      </ul>
+    </div>
+    <div>
+      <div class="grid g2">
+        <div class="wcard"><h4 class="c-orange">Voluntary churn</h4><p style="font-size:14px">The customer's decision: price, bill, handset, competitor offer. Portability is its most visible form, and it leaves prior signals in usage and billing, so a model can address it. <strong>This proposal's focus.</strong></p></div>
+        <div class="wcard"><h4 class="c-gray">Involuntary churn</h4><p style="font-size:14px">Non-payment, change of address. Better handled through credit scoring and collections.</p></div>
+      </div>
+      <div class="wcard prose" style="margin-top:18px">
+        <h4>Implications for Company A</h4>
+        <ol>
+          <li>In a saturated market, every customer retained is a customer the competition does not win, and the customers who move are mostly postpaid.</li>
+          <li><strong>An unpredictable bill is a reason to switch that the company can control.</strong></li>
+          <li>The open question is <strong>whether alerts and limits reduce churn enough to pay for the revenue they give up</strong>, and for which customers.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 2. SETUP & DATA ======= -->
+<section class="part" id="s2">
+  <div class="part-head reveal"><span class="part-num">SECTION 02</span></div>
+  <h2 class="part-title reveal">Setup and Data Loading</h2>
+
+  <!-- slide 5 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3>Company A has the data, but no early-warning system</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g4">
+      <div class="wcard"><div class="ibubble bg-red" style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="3.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/><path d="M6 19c0-3.5 2.7-6 6-6s6 2.5 6 6zM1 19c0-2.6 1.8-4.5 4.3-4.5 1 0 1.8.3 2.4.7C6.6 16.3 6 17.6 6 19zM23 19c0-2.6-1.8-4.5-4.3-4.5-1 0-1.8.3-2.4.7 1.1 1.1 1.7 2.4 1.7 3.8z"/></svg></div><div class="stat" style="background:none;padding:0"><div class="v c-navy" data-count="100000">100,000</div><div class="d">customers</div></div></div>
+      <div class="wcard"><div class="ibubble bg-blue" style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="#fff"><rect x="4" y="4" width="4" height="4" rx="1"/><rect x="10" y="4" width="4" height="4" rx="1"/><rect x="16" y="4" width="4" height="4" rx="1"/><rect x="4" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="16" y="10" width="4" height="4" rx="1"/><rect x="4" y="16" width="4" height="4" rx="1"/><rect x="10" y="16" width="4" height="4" rx="1"/><rect x="16" y="16" width="4" height="4" rx="1"/></svg></div><div class="stat" style="background:none;padding:0"><div class="v c-navy">100</div><div class="d">variables in 2 linked tables</div></div></div>
+      <div class="wcard"><div class="ibubble bg-orange" style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="10" cy="8" r="3.5"/><path d="M3 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5z"/><path d="M17 8l4 4M21 8l-4 4" stroke="#fff" stroke-width="2"/></svg></div><div class="stat" style="background:none;padding:0"><div class="v c-navy">49.6%</div><div class="d">churn: a balanced sample</div></div></div>
+      <div class="wcard"><div class="ibubble bg-yellow" style="margin-bottom:14px"><svg viewBox="0 0 24 24" fill="none" stroke="#1F2A5E" stroke-width="2.4"><circle cx="12" cy="12" r="8" fill="#1F2A5E"/><path d="M12 7v5l3 2" stroke="#FFC83D"/></svg></div><div class="stat" style="background:none;padding:0"><div class="v c-navy">31–60 days</div><div class="d">churn horizon after observation</div></div></div>
+    </div>
+    <div class="dark" style="margin-top:20px"><span class="tag">Business question</span><p style="font-weight:700;font-size:17px;color:#fff">Which high-overage customers are about to leave, and is offering them usage alerts and an optional spending limit worth more than the revenue it gives up?</p></div>
+  </div>
+
+  <h3 class="sub-h reveal">2.1 – 2.3 Libraries and the two source tables</h3>
+  <div class="grid g2 reveal">
+    <div>
+      <table class="t"><tr><th>File</th><th>Granularity</th><th>Contents</th></tr>
+        <tr><td><code>Client.csv</code></td><td>one row per customer</td><td>account-level info: tenure, plan, demographics, equipment</td></tr>
+        <tr><td><code>Record.csv</code></td><td>one row per customer</td><td>mean monthly usage, billing, and call-quality metrics, plus the <code>churn</code> target</td></tr></table>
+      <p style="font-size:14px">Both tables share a <code>Customer_ID</code> column, which we use to join them into a single analysis table (1:1 join).</p>
+    </div>
+    <div>
+      <details class="code" open><summary>imports &amp; merge · python</summary><pre><span class="k">import</span> pandas <span class="k">as</span> pd, numpy <span class="k">as</span> np
+<span class="k">import</span> matplotlib.pyplot <span class="k">as</span> plt, seaborn <span class="k">as</span> sns
+<span class="k">from</span> sklearn.model_selection <span class="k">import</span> train_test_split
+<span class="k">from</span> xgboost <span class="k">import</span> XGBClassifier
+
+client = pd.read_csv(client_path)
+record = pd.read_csv(record_path)
+<span class="c"># Both tables have one row per customer → 1:1 join</span>
+df = record.merge(client, on=<span class="s">'Customer_ID'</span>, how=<span class="s">'inner'</span>)</pre></details>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">2.4 Data transformation: long and wide format</h3>
+  <div class="grid g2 reveal">
+    <div class="prose">
+      <p><strong>Long format:</strong> each observation is a row and the variables are "stacked" vertically. <strong>Wide format:</strong> each subject is a row and the variables are spread horizontally. The data is already wide: one row per customer, exactly what an ML model needs. <code>melt()</code> is used only to compare many variables against churn in one plot, and <code>pivot_table()</code> to cross two categorical variables.</p>
+      <p><strong>Numerical variables according to churn</strong></p>
+      <ul>
+        <li><strong><code>eqpdays</code> (equipment age) is the clearest signal:</strong> customers who leave have older equipment (median ≈ 365 days vs ≈ 310).</li>
+        <li><strong><code>mou_Mean</code>:</strong> churners use the service less (median ≈ 330 vs ≈ 380 minutes).</li>
+        <li><strong><code>custcare_Mean</code>:</strong> those who stay contact support more. The customer who leaves often just leaves "silently."</li>
+        <li><code>rev_Mean</code>, <code>drop_vce_Mean</code> and <code>months</code> show almost identical distributions between both groups.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <p><strong>Usage trend (<code>melt()</code>)</strong></p>
+      <ul>
+        <li>Churners consistently use fewer minutes in both periods (≈ 490 vs ≈ 540).</li>
+        <li>Contrary to expectation, <strong>their usage doesn't drop before leaving</strong>: it rises slightly (+5 min), much less than those who stay (+15 min). The signal is <strong>slower growth</strong>, which suggests a trend variable (<code>avg3mou / avg6mou</code>).</li>
+      </ul>
+      <p><strong>Churn by region and credit card (<code>pivot_table()</code>)</strong></p>
+      <ul>
+        <li>Global churn ≈ <strong>50%</strong>: the dataset is balanced.</li>
+        <li><strong>NORTHWEST/ROCKY MOUNTAIN</strong> is the most critical region (58.9% without a card, 55.8% with one), followed by South and North Florida. <strong>MIDWEST</strong> (44.5%) and DC/Maryland/Virginia (~46%) are lowest.</li>
+        <li>In most regions, customers <strong>without a credit card</strong> churn more (1–7 points).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 3. EDA ======= -->
+<section class="part" id="s3">
+  <div class="part-head reveal"><span class="part-num">SECTION 03</span></div>
+  <h2 class="part-title reveal">Exploratory Data Analysis</h2>
+  <p class="part-lead reveal">Before modeling, three questions need answers: how big and structured is the data, where is it incomplete or unreliable, and what does the target look like. Each answer constrains the next step, and the patterns found here become candidate signals for the model and anchors for the proposal.</p>
+
+  <h3 class="sub-h reveal">3.1 Shape and types · 3.2 Univariate analysis</h3>
+  <div class="grid g3 reveal">
+    <div class="wcard"><h4>Area type <code>prizm_social_one</code></h4><p style="font-size:14px">Nominal categorical. Most customers are <strong>suburban (32%)</strong> and <strong>urban (24%)</strong>; rural ≈ 5%. 7,388 missing (≈ 7%). Churn varies little: <strong>48.5% (Urban)</strong> to <strong>52.7% (Rural)</strong>, a weak predictor alone. Rural and Town are the only areas above 50%.</p></div>
+    <div class="wcard"><h4>Number of handsets <code>phones</code></h4><p style="font-size:14px">Discrete, strongly <strong>right-skewed</strong>: <strong>57%</strong> have had only one handset and <strong>82%</strong> at most two. Long tail up to 28 handsets.</p></div>
+    <div class="wcard"><h4>Monthly revenue <code>rev_Mean</code></h4><p style="font-size:14px">Continuous, positive skew: mean <strong>58.7</strong> vs median 48.2 (sd 46.3). Middle 50% pay <strong>33–71</strong>. Peaks at ≈ 30–35 and ≈ 50 (fixed plans). Negative values (min −6.17), extremes (max 3,843), 357 missing.</p></div>
+  </div>
+  <div class="note-box reveal"><strong>Revenue by credit card:</strong> 68% have a credit card. Contrary to expectations, customers <strong>without a card generate more revenue</strong> (median 51.6 vs 45.0; mean 63.9 vs 56.1) and also churn more in most regions → a first sign of a <strong>high-value, high-risk segment</strong>. The dataset has 100,000 rows and 100 columns, small enough for pandas; text columns must be encoded before modeling.</div>
+
+  <h3 class="sub-h reveal">3.3 Outlier analysis — <code>rev_Mean</code> &amp; <code>mou_Mean</code></h3>
+  <div class="grid g4 reveal">
+    <div class="stat"><div class="v c-blue">r = 0.65</div><div class="d">revenue vs usage in log scale; vertical stripes reveal fixed-price plans</div></div>
+    <div class="stat"><div class="v c-orange">0.9% · 2.4%</div><div class="d">z-score outliers at k = 3 (<code>log_rev</code>, <code>log_mou</code>); k = 2 flags 6.7% / 4.6%</div></div>
+    <div class="stat"><div class="v c-navy">5.6%</div><div class="d">classical Mahalanobis (χ² cutoff 7.38): 5,532 customers, more than double the 2.5% expected</div></div>
+    <div class="stat"><div class="v c-red">14.6%</div><div class="d">robust MCD (75%): 14,562 customers; the classical method suffers the masking effect</div></div>
+  </div>
+  <div class="grid g2 reveal" style="margin-top:18px">
+    <div class="prose">
+      <ul>
+        <li>Both variables are extremely right-skewed (revenue ≈ 3,843, ≈ 12,200 minutes). The log transform reduces skew but, <strong>unlike the textbook case, it does not remove the outliers</strong>; a new group appears on the lower tail.</li>
+        <li>A horizontal band at <code>log_mou = 0</code> shows customers who <strong>pay but barely use the service</strong>.</li>
+        <li>Most outliers are <strong>low-activity customers</strong>, not heavy users: median revenue 22.3 vs 50.5, median usage 34 vs 395 minutes.</li>
+      </ul>
+    </div>
+    <div class="chart-box"><div class="chart-title">Churn rate (%) — outliers churn more: they leave silently</div><div class="chart-h sm"><canvas id="chOut"></canvas></div></div>
+  </div>
+
+  <h3 class="sub-h reveal">3.4 Bivariate: numeric vs numeric (Pearson &amp; Spearman)</h3>
+  <div class="grid g2 reveal">
+    <div class="prose">
+      <ul>
+        <li><strong>Revenue ↔ minutes: strong positive (r = 0.71).</strong> Expected in a usage-based business.</li>
+        <li><strong>Tenure ↔ handset age: r = 0.48.</strong> Long-standing customers keep the same handset.</li>
+        <li><strong>Handset price ↔ handset age: r = −0.48.</strong> Cheaper handsets are older; stripes at catalog prices.</li>
+        <li><strong>Tenure ↔ change in minutes: no relationship</strong> (r = 0.002, p = 0.64).</li>
+        <li><strong>Usage block</strong> (<code>mou_Mean</code>, <code>avg3mou</code>, <code>avg6mou</code>, <code>attempt_Mean</code>, <code>complete_Mean</code>) all above 0.80; redundant pairs above 0.9 create multicollinearity.</li>
+        <li><code>eqpdays</code> is negatively related to every usage variable (−0.21 to −0.32), reinforcing handset age as a key driver.</li>
+      </ul>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Revenue ↔ overage minutes:</strong> Pearson 0.77 vs Spearman 0.57 — the linear correlation is <strong>inflated by extreme values</strong>.</li>
+        <li><strong>Dropped calls ↔ care calls:</strong> Spearman 0.44 &gt; Pearson 0.27 — monotonic but not linear.</li>
+        <li><strong>Dropped calls ↔ attempts (0.67):</strong> a <em>drop rate</em> is a fairer quality measure than raw counts.</li>
+      </ul>
+      <div class="note-box"><strong>A note on significance.</strong> With ~100,000 customers even tiny correlations are "significant": ρ = 0.009 has p = 0.005. <strong>Effect size matters more than the p-value.</strong> Data quality: impossible negatives in <code>totmrc_Mean</code> (−26.92) and <code>eqpdays</code> (−5); missing values in <code>avg6mou</code> (2,839), <code>change_mou</code> (891), <code>hnd_price</code> (847) and billing (357).</div>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">3.5 Bivariate: categorical vs categorical</h3>
+  <div class="grid g-6-4 reveal">
+    <div class="chart-box"><div class="chart-title">Cramér's V of each categorical variable vs churn</div><div class="chart-h"><canvas id="chCramer"></canvas></div></div>
+    <div class="prose">
+      <p>Contingency tables, conditional distributions, mosaic plots, χ², Mutual Information, Cramér's V and Fisher's exact test.</p>
+      <ul>
+        <li><strong>Credit class</strong> (<code>crclscod</code>, V = 0.081) and the <strong>spending limit</strong> (<code>asl_flag</code>, V = 0.069) are the two variables most associated with churn.</li>
+        <li><code>dualband</code>: MI = 0.0015, V = 0.054 — weak.</li>
+        <li><strong>Refurbished handsets</strong> churn 53.4% vs 48.9% for new ones (Fisher: odds ratio 1.20, p ≈ 10⁻²³).</li>
+        <li><code>new_cell</code> is not significant (p = 0.26). <code>ethnic</code> is measured but later <strong>excluded for fairness</strong>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">3.6 Bivariate: numeric vs categorical</h3>
+  <div class="grid g2 reveal">
+    <div class="chart-box"><div class="chart-title">Effect size (|rank-biserial|): stay vs leave — Mann-Whitney U</div><div class="chart-h"><canvas id="chNum"></canvas></div></div>
+    <div class="prose">
+      <ul>
+        <li>Data are not normal (Shapiro-Wilk on samples of 5,000), so non-parametric tests are used, with Welch's t-test and ANOVA shown for comparison.</li>
+        <li><strong>Handset age</strong> is the largest difference: median <strong>366 days</strong> for churners vs <strong>310</strong> (rank-biserial 0.148).</li>
+        <li>Churners have <strong>cheaper handsets</strong> (99.99 vs 129.99) and lower usage.</li>
+        <li><strong>Kruskal-Wallis</strong> across web capability: ε² = 0.140 (large). <code>WC</code> handsets median 620 days vs 307 for <code>WCMB</code>.</li>
+        <li><code>ovrmou_Mean</code> alone barely separates churners (0.024) — a key clue for section 3.12.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">3.7 Customer lifecycle analysis (tenure)</h3>
+  <div class="grid g-6-4 reveal">
+    <div class="chart-box"><div class="chart-title">Churn rate (%) by tenure segment (months) — dashed line = global average</div><div class="chart-h"><canvas id="chTenure"></canvas></div></div>
+    <div class="prose">
+      <p>The dataset has no date column: each row is one customer observed once, and <code>months</code> is tenure, not calendar time. Decomposition, KPSS/ADF and ACF do not apply, so the idea is adapted to the <strong>customer lifecycle</strong>.</p>
+      <ul>
+        <li>Churn peaks at <strong>61.4% in months 11–13</strong>, the first contract renewal, vs 33.8% in months 6–10.</li>
+        <li>χ² = 2,974, <strong>Cramér's V = 0.172</strong>: the strongest categorical association found.</li>
+        <li>The 2D lifecycle plot shows the peak does <strong>not</strong> repeat in later years: no seasonal pattern.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">3.8 Multivariate visualization · 3.9 PCA</h3>
+  <div class="grid g2 reveal">
+    <div class="wcard prose">
+      <h4>Multivariate visualization</h4>
+      <p style="font-size:14.5px">Key drivers combined (tenure, handset age, handset technology, usage) with a random sample of 3,000 customers: Num×Num×Cat scatter and line plots, Num×Cat×Cat box plots, Num×Num×Num, Cat×Cat×Cat, PairGrid and customers who never changed handsets. Churners concentrate among <strong>older handsets with lower usage</strong>, and the renewal peak appears across handset types.</p>
+    </div>
+    <div class="wcard prose">
+      <h4>Dimensionality reduction (PCA)</h4>
+      <p style="font-size:14.5px">Used as an exploratory tool, without the target. On the 14 main numeric variables: <strong>KMO = 0.775</strong>, <strong>3 components</strong> with eigenvalue &gt; 1 (Kaiser), <strong>5</strong> components explain 80% and <strong>8</strong> explain 90%. It confirms the redundant usage block; the model keeps the original, interpretable variables.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">3.10 Missing data analysis · 3.11 Target distribution</h3>
+  <div class="grid g-6-4 reveal">
+    <div class="chart-box"><div class="chart-title">Churn (%) when a variable is missing vs present</div><div class="chart-h"><canvas id="chMiss"></canvas></div></div>
+    <div class="prose">
+      <ul>
+        <li><strong>43 variables</strong> have missing values; only <strong>26.7%</strong> of rows are complete. The most common pattern: 9 external demographic variables missing together (15.4%).</li>
+        <li>Customers without <code>avg6mou</code> have much shorter tenure (7.6 vs 19.2 months, t = 64.4) → <strong>MAR, not MCAR</strong>.</li>
+        <li><strong>Missingness predicts churn</strong>: 76.1% when <code>change_mou</code> is missing, 68.6% for billing. Missing indicators are kept and later checked for leakage.</li>
+      </ul>
+      <div class="grid g2" style="margin-top:12px">
+        <div class="stat"><div class="v c-red">49.6%</div><div class="d">leave (49,562)</div></div>
+        <div class="stat"><div class="v c-blue">50.4%</div><div class="d">stay (50,438)</div></div>
+      </div>
+      <p style="font-size:14px;margin-top:10px">The target is <strong>balanced</strong>. Real monthly telecom churn is far lower, so this is a <strong>balanced sample</strong>: probabilities are read as a <strong>risk ranking</strong> and impact uses the real market churn.</p>
+    </div>
+  </div>
+
+  <!-- slide 6 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">3.12 Deepening the hypothesis: unpredictable bills</span>Churn rises with overage, but only without a spending limit</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div class="chart-box"><div class="chart-title">Churn rate (%) by overage share of the bill</div><div class="chart-h lg"><canvas id="chOverage"></canvas></div></div>
+      <div class="grid" style="gap:14px">
+        <div class="stat"><div class="v c-red">57.0% vs 43.9%</div><div class="d">churn when overage is above 45% of the bill: without vs with a limit</div></div>
+        <div class="stat"><div class="v c-orange">8–11 pts</div><div class="d">lower churn with a limit within the same credit class (C, D, E, Z)</div></div>
+        <div class="stat"><div class="v c-blue">11–12 pts</div><div class="d">lower churn with a limit within every tenure range</div></div>
+      </div>
+    </div>
+    <p class="src" style="margin-top:10px">Spending limit (<code>asl_flag</code>) is the 2nd categorical variable most associated with churn (Cramér's V = 0.069).</p>
+  </div>
+
+  <div class="grid g2 reveal">
+    <div>
+      <table class="t"><tr><th>Credit class</th><th>No limit</th><th>Limit</th></tr>
+        <tr><td>C</td><td>51.8%</td><td>44.3%</td></tr><tr><td>D</td><td>50.2%</td><td>41.1%</td></tr><tr><td>E</td><td>47.0%</td><td>37.0%</td></tr><tr><td>Z</td><td>58.0%</td><td>47.3%</td></tr></table>
+    </div>
+    <div>
+      <table class="t"><tr><th>Tenure (months)</th><th>No limit</th><th>Limit</th></tr>
+        <tr><td>6–10</td><td>44.9%</td><td>33.4%</td></tr><tr><td>11–13</td><td>65.8%</td><td>54.1%</td></tr><tr><td>14–24</td><td>56.6%</td><td>44.6%</td></tr><tr><td>25+</td><td>50.5%</td><td>38.1%</td></tr></table>
+    </div>
+  </div>
+
+  <!-- slide 7 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">The target segment</span>A fifth of the customers, a third of the revenue</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-4-6">
+      <div class="grid g2">
+        <div class="stat"><div class="v c-orange">20,950</div><div class="d">customers (20.9%): overage &gt; 25% of the bill, no spending limit</div></div>
+        <div class="stat"><div class="v c-red">32.1%</div><div class="d">of total revenue comes from this segment</div></div>
+        <div class="stat"><div class="v c-blue">89.5</div><div class="d">mean monthly bill, vs 58.7 for all customers</div></div>
+        <div class="stat"><div class="v c-orange">51.1%</div><div class="d">of their bill is overage</div></div>
+      </div>
+      <div>
+        <div class="chart-box"><div class="chart-title">Churn (%) by tenure (months) inside the segment — average 55.0%</div><div class="chart-h"><canvas id="chSeg"></canvas></div></div>
+        <div class="callout">Risk is uneven inside the segment (44.9% → 65.8%): a model can prioritize who to contact</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">3.13 What can we infer from the data?</h3>
+  <div class="grid g2 reveal">
+    <div class="wcard prose"><h4>1 · Bills depend on the plan, not only on usage</h4><p style="font-size:14.5px"><code>rev_Mean</code> shows several peaks and the revenue vs usage scatter shows vertical stripes: customers are on <strong>fixed-price plans</strong>. On top of the fixed fee some pay <strong>overage</strong> (Pearson 0.77, Spearman 0.57 with revenue).</p></div>
+    <div class="wcard prose"><h4>2 · Overage minutes alone do not explain churn, their share of the bill does</h4><p style="font-size:14.5px"><code>ovrmou_Mean</code> barely separates churners (0.024). As a <strong>share of the bill</strong>, churn rises from <strong>47.9%</strong> to <strong>57.0%</strong> without a limit. Not perfectly linear: customers with no overage churn slightly more (50.1%).</p></div>
+    <div class="wcard prose"><h4>3 · A spending limit means lower churn at every level</h4><p style="font-size:14.5px">With a limit, churn stays flat at <strong>38.4–43.9%</strong>, 8–13 points lower, even though limited customers pay more. The gap holds within credit class and tenure.</p></div>
+    <div class="wcard prose"><h4>4 · At-risk customers are high-value · 5 · Risk is uneven</h4><p style="font-size:14.5px">20,950 customers, 32.1% of revenue, churn 55.0%. Inside the segment churn ranges from <strong>44.9%</strong> to <strong>65.8%</strong> (first renewal) — where a model can help prioritize.</p></div>
+  </div>
+  <div class="note-box reveal"><strong>Limitations.</strong> The data is a single snapshot, so these are <strong>associations, not causal effects</strong>. We cannot tell whether the limit <em>causes</em> lower churn or whether customers who accept limits differ in unobserved ways. Limits are assigned mostly to credit classes C, D and E. These points are tested in the model (section 7) and, for causality, in a pilot (section 9).</div>
+
+  <!-- slide 8 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">3.14 Initial hypotheses</span>Four hypotheses about customer pain points</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g2">
+      <div class="wcard icard"><div class="ibubble bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 2h9l4 4v16H6z"/><path d="M12 9v8M14.5 10.5c0-1-1-1.5-2.5-1.5s-2.5.6-2.5 1.7c0 2.5 5 1.3 5 3.8 0 1.1-1 1.7-2.5 1.7s-2.5-.6-2.5-1.5"/></svg></div><div><h4 class="c-orange">H1 · Unpredictable bills</h4><p style="font-size:14px">The larger the share of overage in the bill, the higher the churn. <em>Evidence:</em> 47.9% → 57.0% without a limit.</p><p style="font-size:13px;margin-top:8px"><strong>Pain point:</strong> Customer: the bill is hard to predict and feels unfair. <strong>Test:</strong> <code>overage_share</code> importance and partial dependence.</p></div></div>
+      <div class="wcard icard"><div class="ibubble bg-red"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z"/><path d="M12 5v14c3-1.3 5-4.5 5-8V7z" fill="#F25B5B" stroke="#fff" stroke-width="1.5"/></svg></div><div><h4 class="c-orange">H2 · Spending limit</h4><p style="font-size:14px">Customers who can cap their spending leave less. <em>Evidence:</em> 8–13 points lower, also within credit class and tenure.</p><p style="font-size:13px;margin-top:8px"><strong>Pain point:</strong> Company: limits are assigned by credit risk, not used for retention. <strong>Test:</strong> causal → A/B pilot.</p></div></div>
+      <div class="wcard icard"><div class="ibubble bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 9v6M19 9v6"/></svg></div><div><h4 class="c-orange">H3 · High value at risk</h4><p style="font-size:14px">The segment holds a third of total revenue. <em>Evidence:</em> 20.9% of customers, 32.1% of revenue, mean bill 89.5.</p><p style="font-size:13px;margin-top:8px"><strong>Pain point:</strong> Company: revenue at risk is concentrated in a fifth of the base. <strong>Test:</strong> impact simulation.</p></div></div>
+      <div class="wcard icard"><div class="ibubble bg-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#fff"/></svg></div><div><h4 class="c-orange">H4 · Uneven risk</h4><p style="font-size:14px">A model can target the offer better than a simple rule. <em>Evidence:</em> 44.9% → 65.8% by tenure in the segment.</p><p style="font-size:13px;margin-top:8px"><strong>Pain point:</strong> Company: treating everyone the same wastes budget on customers who stay. <strong>Test:</strong> precision and lift vs a simple rule.</p></div></div>
+    </div>
+    <p class="note">These are hypotheses, not conclusions. The model tests H1 and H4, the simulation sizes H3, and H2 needs a pilot because it is a causal question.</p>
+  </div>
+</section>
+
+<!-- ======= 4. PROBLEM DEFINITION ======= -->
+<section class="part" id="s4">
+  <div class="part-head reveal"><span class="part-num">SECTION 04</span></div>
+  <h2 class="part-title reveal">Problem Definition</h2>
+
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3>The goal: rank high-overage customers by churn risk</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="pipe">
+      <div class="step"><div class="ibubble bg-red"><svg viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 7.5v4c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-4c0 1.7-3.4 3-7.5 3s-7.5-1.3-7.5-3zM4.5 13.5v4c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-4c0 1.7-3.4 3-7.5 3s-7.5-1.3-7.5-3z"/></svg></div><h4>Customer data</h4><p>usage, billing, handset, tenure (100,000 customers)</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="ibubble bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V5a2 2 0 0 0-3-1zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/></svg></div><h4>Churn model</h4><p>binary classification (XGBoost), trained on all customers</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="ibubble bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11"/><text x="2" y="8" fill="#fff" stroke="none" font-size="6" font-weight="700">1</text><text x="2" y="14" fill="#fff" stroke="none" font-size="6" font-weight="700">2</text><text x="2" y="20" fill="#fff" stroke="none" font-size="6" font-weight="700">3</text></svg></div><h4>Ranked list</h4><p>risk within the high-overage, no-limit segment</p></div>
+      <div class="arrow">➜</div>
+      <div class="step"><div class="ibubble bg-yellow"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 18a2 2 0 0 0 4 0z"/></svg></div><h4>Targeted offer</h4><p>alerts + optional limit for the top 30%</p></div>
+    </div>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="stat"><span class="tag">Target</span><div class="d" style="margin-top:0">churn (1 = left within 31–60 days). Overage share, spending limit and revenue were rejected as targets: they are drivers or value, not the loss itself</div></div>
+      <div class="stat"><span class="tag">Metrics</span><div class="d" style="margin-top:0">ROC-AUC to choose the model; precision and lift inside the segment to judge business value. The model must beat random selection and a simple rule (overage &gt; 45% of the bill)</div></div>
+    </div>
+  </div>
+
+  <div class="grid g2 reveal">
+    <div>
+      <h3 class="sub-h" style="margin-top:0">4.1 Business objective and decision</h3>
+      <table class="t">
+        <tr><th>Element</th><th>Definition</th></tr>
+        <tr><td><strong>Business objective</strong></td><td>Reduce churn among high-value customers with unpredictable bills, without giving away more revenue than is retained</td></tr>
+        <tr><td><strong>Business decision</strong></td><td>Which customers in the high-overage segment should receive the offer, and whether to scale after a pilot</td></tr>
+        <tr><td><strong>Who acts on it</strong></td><td>Retention / CRM team, with the billing team to set up alerts and limits</td></tr>
+      </table>
+      <h3 class="sub-h">4.2 Target variable</h3>
+      <table class="t">
+        <tr><th>Candidate target</th><th>Decision</th><th>Reason</th></tr>
+        <tr class="hl"><td><code>churn</code> (binary)</td><td>Selected</td><td>The business loss to reduce; the EDA found actionable drivers</td></tr>
+        <tr><td>Overage share</td><td>Rejected as target</td><td>A <em>driver</em> of churn (H1); used as feature and to define the segment</td></tr>
+        <tr><td><code>asl_flag</code></td><td>Rejected</td><td>Reflects past credit decisions; no data on offer acceptance</td></tr>
+        <tr><td>Revenue</td><td>Rejected as target</td><td>Values each customer, does not say whether they leave</td></tr>
+      </table>
+    </div>
+    <div class="prose">
+      <h3 class="sub-h" style="margin-top:0">4.3 Scope: train on everyone, act on the segment</h3>
+      <ul>
+        <li>Trained on <strong>all customers</strong>, so it learns how overage share, limit, tenure, handset and usage combine.</li>
+        <li><strong>Applied and evaluated inside the target segment</strong> (20,950 customers). If risk is uneven, the model should find a subgroup well above 55.0% (H4).</li>
+      </ul>
+      <h3 class="sub-h">4.4 ML task and metrics</h3>
+      <ul>
+        <li><strong>Binary classification</strong> producing a churn risk score used to rank, not a yes/no decision.</li>
+        <li>Selection: <strong>ROC-AUC</strong>. Business: <strong>precision and lift</strong> in the top 30% / 50% and share of churners captured.</li>
+        <li>Baselines: random selection (55.0%) and a <strong>simple rule</strong> (overage &gt; 45%). If the model cannot beat it, ML is not needed.</li>
+      </ul>
+      <h3 class="sub-h">4.5 Success · 4.6 Ethics</h3>
+      <ul>
+        <li>The proposal succeeds if <strong>revenue retained &gt; revenue given up + program cost</strong>, estimated with Monte Carlo.</li>
+        <li><code>ethnic</code> excluded; no age or vulnerable-group targeting; no data leakage.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 5. PREPROCESSING ======= -->
+<section class="part" id="s5">
+  <div class="part-head reveal"><span class="part-num">SECTION 05</span></div>
+  <h2 class="part-title reveal">Preprocessing</h2>
+  <p class="part-lead reveal">Each step answers an EDA finding. Only rule-based transformations are applied here; anything learned from the data (median imputation, scaling) is fitted inside the model pipeline on the training set only, to avoid leakage.</p>
+  <div class="tbl-scroll reveal">
+    <table class="t">
+      <tr><th>Step</th><th>EDA finding</th><th>Action</th><th>Result</th></tr>
+      <tr><td>5.1 Remove columns</td><td><code>Customer_ID</code> has no predictive value; <code>ethnic</code> is sensitive</td><td>Drop both</td><td>Ethnicity removed before modeling</td></tr>
+      <tr><td>5.2 Impossible values</td><td>Negative <code>eqpdays</code>, <code>totmrc_Mean</code>, <code>rev_Mean</code></td><td>Clip at 0</td><td>133, 23 and 5 values; no customer deleted</td></tr>
+      <tr><td>5.3 Redundant variables</td><td>Pairs with |r| &gt; 0.9</td><td>Keep one of each pair</td><td>5 variables removed (r 0.925–0.998)</td></tr>
+      <tr><td>5.4 Missing values</td><td>Only 26.7% complete; missingness related to churn</td><td>Missing indicators; keep NaN for trees</td><td>Billing missing together for 357 customers (0.4%) → outside the segment</td></tr>
+      <tr><td>5.5 Categorical</td><td>Text columns; <code>crclscod</code> has 54 levels</td><td>Group rare classes; <code>category</code> dtype</td><td>54 → 9 groups (A, B, C, D, E, G, U, Z, Other)</td></tr>
+    </table>
+  </div>
+  <div class="dark reveal" style="margin-top:16px;display:flex;gap:24px;align-items:center;flex-wrap:wrap"><div class="huge" style="margin:0">98</div><p><strong>Summary:</strong> 100,000 customers and 98 columns ready for feature engineering. No customer was deleted. XGBoost uses categories natively (<code>enable_categorical=True</code>); logistic regression one-hot encodes inside its pipeline.</p></div>
+</section>
+
+<!-- ======= 6. FEATURE ENGINEERING ======= -->
+<section class="part" id="s6">
+  <div class="part-head reveal"><span class="part-num">SECTION 06</span></div>
+  <h2 class="part-title reveal">Feature Engineering</h2>
+  <p class="part-lead reveal">Each new feature comes from an EDA finding or hypothesis. The central feature is <code>overage_share</code>: overage minutes alone barely separate churners, but their share of the bill does.</p>
+  <div class="grid g-6-4 reveal">
+    <div class="tbl-scroll">
+      <table class="t">
+        <tr><th>Group</th><th>Feature</th><th>Definition</th><th>Source</th></tr>
+        <tr><td rowspan="3"><strong>Bill predictability</strong></td><td><code>overage_share</code></td><td>Overage revenue / total bill (0–1)</td><td>H1</td></tr>
+        <tr><td><code>no_limit</code></td><td>1 = no spending limit</td><td>H2</td></tr>
+        <tr><td><code>overage_x_nolimit</code></td><td>Overage only "hurts" without a limit</td><td>H1 × H2</td></tr>
+        <tr><td rowspan="2"><strong>Lifecycle &amp; handset</strong></td><td><code>renewal_window</code></td><td>Tenure of 11–13 months</td><td>3.7</td></tr>
+        <tr><td><code>original_handset</code></td><td>Still has the starting handset</td><td>3.8</td></tr>
+        <tr><td rowspan="3"><strong>Engagement &amp; plan fit</strong></td><td><code>usage_trend</code></td><td>Recent minutes / 6-month average</td><td>3.4</td></tr>
+        <tr><td><code>low_usage</code></td><td>&lt; 30 minutes per month</td><td>3.3</td></tr>
+        <tr><td><code>revenue_per_minute</code></td><td>Bill / minutes</td><td>3.3</td></tr>
+        <tr><td><strong>Household</strong></td><td><code>inactive_lines</code></td><td><code>uniqsubs</code> − <code>actvsubs</code></td><td>3.5</td></tr>
+        <tr class="hl"><td>Segment flag (not an input)</td><td><code>target_segment</code></td><td>Overage &gt; 25% and no limit</td><td>3.12</td></tr>
+      </table>
+    </div>
+    <div class="chart-box"><div class="chart-title">Churn (%) — engineered feature checks</div><div class="chart-h lg"><canvas id="chFeat"></canvas></div></div>
+  </div>
+  <div class="prose reveal" style="max-width:none">
+    <ul>
+      <li><strong><code>target_segment</code></strong>: 20.9% of customers, churn 55.0% vs 48.1% for the rest.</li>
+      <li><strong><code>overage_share</code></strong> rises from 46.5% (&lt; 10%) to 54.8% (&gt; 45%); no-overage customers (49.0%) sit slightly above, so the relationship is not linear — a tree captures it, and <code>overage_x_nolimit</code> makes it explicit for logistic regression.</li>
+      <li><strong><code>usage_trend</code></strong> is the strongest continuous signal: the lowest quintile churns at 59.9% vs 46–49%. <code>revenue_per_minute</code> rises from 44.5% to 56.1%.</li>
+      <li><strong><code>inactive_lines</code></strong>: 48.5% (0) → 55.0% (1) → 57.3% (2) → 64.5% (3); capped at 5.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======= 7. MODEL BUILDING ======= -->
+<section class="part" id="s7">
+  <div class="part-head reveal"><span class="part-num">SECTION 07</span></div>
+  <h2 class="part-title reveal">Model Building</h2>
+  <p class="part-lead reveal">The model is a tool for the proposal, not the goal: it ranks customers by churn risk so the offer reaches those most likely to leave. 80/20 stratified split; 3-fold cross-validation on training data only; randomized search; ROC-AUC on test for all customers and for the segment.</p>
+
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3>XGBoost ranks customers best of three models</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div class="chart-box"><div class="chart-title">ROC-AUC, 3-fold cross-validation (random model = 0.5)</div><div class="chart-h lg"><canvas id="chAuc"></canvas></div></div>
+      <div class="grid" style="gap:14px;align-content:start">
+        <div class="stat" style="display:flex;gap:18px;align-items:center"><div class="v c-orange">0.697</div><div class="d" style="margin:0">test ROC-AUC, consistent with cross-validation: no overfitting</div></div>
+        <div class="stat" style="display:flex;gap:18px;align-items:center"><div class="v c-red">0.671</div><div class="d" style="margin:0">ROC-AUC inside the segment, where the offer acts (customers there are more alike)</div></div>
+        <div class="dark"><span class="tag">Robustness checks</span><ul><li>No data leakage: AUC 0.697 without missing-data flags</li><li>Bill features add little predictive power (−0.001 AUC)</li><li>Ethnicity excluded for fairness</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2 reveal">
+    <div class="prose">
+      <h3 class="sub-h" style="margin-top:0">7.2 Comparison of models</h3>
+      <table class="t"><tr><th>Model</th><th>CV ROC-AUC</th></tr>
+        <tr class="hl"><td>XGBoost</td><td>0.690 ± 0.001</td></tr><tr><td>Random Forest</td><td>0.680 ± 0.004</td></tr><tr><td>Logistic Regression</td><td>0.654 ± 0.002</td></tr></table>
+      <p>XGBoost has the lowest variance across folds and is about 5× faster than Random Forest. The +0.04 gap over logistic regression confirms that churn depends on <strong>non-linear patterns and interactions</strong> (overage only matters without a limit; the 11–13 month peak).</p>
+    </div>
+    <div class="prose">
+      <h3 class="sub-h" style="margin-top:0">7.3 Tuning · 7.4 Test results</h3>
+      <ul>
+        <li>Tuning improves CV ROC-AUC only slightly (<strong>0.690 → 0.695</strong>): 800 trees, learning rate 0.02, depth 6, <code>min_child_weight</code> 5, <code>subsample</code> 0.8, <code>colsample_bytree</code> 0.5. <strong>The limit is the information in the data, not the settings.</strong></li>
+        <li><strong>Test ROC-AUC = 0.697</strong>; segment ROC-AUC = 0.671; accuracy 64.0% vs 50% random — secondary, since the model is used as a <strong>ranking</strong>.</li>
+      </ul>
+      <details class="code"><summary>tuned model · python</summary><pre>model = XGBClassifier(
+    n_estimators=<span class="s">800</span>, learning_rate=<span class="s">0.02</span>, max_depth=<span class="s">6</span>,
+    min_child_weight=<span class="s">5</span>, subsample=<span class="s">0.8</span>,
+    colsample_bytree=<span class="s">0.5</span>, enable_categorical=<span class="k">True</span>,
+    tree_method=<span class="s">'hist'</span>, eval_metric=<span class="s">'auc'</span>)
+model.fit(X_train, y_train)
+p_test = model.predict_proba(X_test)[:, <span class="s">1</span>]  <span class="c"># risk score → ranking</span></pre></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 8. EVALUATION ======= -->
+<section class="part" id="s8">
+  <div class="part-head reveal"><span class="part-num">SECTION 08</span></div>
+  <h2 class="part-title reveal">Evaluation</h2>
+  <p class="part-lead reveal">Evaluated where the proposal acts — inside the target segment (4,270 test customers, churn 54.4%): ranking, errors, which signals matter, how overage and the limit affect risk, and robustness.</p>
+
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">8.1 Ranking within the target segment</span>The model finds who will leave; a simple rule does not</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div class="chart-box"><div class="chart-title">Actual churn (%) by predicted risk decile, target segment (1 = highest risk)</div><div class="chart-h lg"><canvas id="chDecile"></canvas></div></div>
+      <div>
+        <p style="font-weight:700;color:var(--navy);font-size:14px;margin-bottom:10px">Precision and lift vs random selection (segment average 54.4%)</p>
+        <div class="grid" style="gap:10px">
+          <div class="dark" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center"><strong>Top 30%</strong><span style="font-family:Arimo;font-weight:700;font-size:26px;color:var(--orange)">70.4%</span><span>1.29×</span></div>
+          <div class="stat" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center"><strong>Top 50%</strong><span class="c-blue" style="font-family:Arimo;font-weight:700;font-size:26px">66.3%</span><span>1.22×</span></div>
+          <div class="stat" style="padding:16px 20px;display:flex;justify-content:space-between;align-items:center"><strong>Simple rule</strong><span class="c-gray" style="font-family:Arimo;font-weight:700;font-size:26px">55.6%</span><span>1.02×</span></div>
+        </div>
+        <p class="note">Simple rule = contact everyone whose overage is above 45% of the bill. With the same number of contacts, the model finds 66.8% churners.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbl-scroll reveal">
+    <table class="t">
+      <tr><th>Selection</th><th>Precision</th><th>Lift</th><th>Churners captured</th></tr>
+      <tr class="hl"><td>Model: top 30%</td><td>70.4%</td><td>1.29×</td><td>38.8%</td></tr>
+      <tr><td>Model: top 50%</td><td>66.3%</td><td>1.22×</td><td>60.9%</td></tr>
+      <tr><td>Model: top 70%</td><td>62.7%</td><td>1.15×</td><td>80.6%</td></tr>
+      <tr><td>Simple rule: overage &gt; 45%</td><td>55.6%</td><td>1.02×</td><td>48.2%</td></tr>
+      <tr><td>Model, same volume as rule (47%)</td><td>66.8%</td><td>1.23×</td><td>57.9%</td></tr>
+    </table>
+  </div>
+
+  <div class="grid g2 reveal" style="margin-top:20px">
+    <div>
+      <h3 class="sub-h" style="margin-top:0">8.2 Confusion matrix (threshold 0.5)</h3>
+      <div class="grid g2" style="gap:8px;max-width:420px">
+        <div class="stat" style="text-align:center"><div class="d" style="margin:0 0 4px">True stay</div><div class="v c-blue">✓</div></div>
+        <div class="stat" style="text-align:center;background:#FDE0E0"><div class="d" style="margin:0 0 4px">False alarms</div><div class="v c-red">3,669</div></div>
+        <div class="stat" style="text-align:center;background:#FDE0E0"><div class="d" style="margin:0 0 4px">Missed churners</div><div class="v c-red">3,532</div></div>
+        <div class="stat" style="text-align:center"><div class="d" style="margin:0 0 4px">Caught churners</div><div class="v c-blue">✓</div></div>
+      </div>
+      <div class="prose"><ul>
+        <li>Accuracy <strong>64.0%</strong>, recall <strong>64.4%</strong>, precision <strong>63.5%</strong>; errors are balanced.</li>
+        <li><strong>The two errors do not cost the same.</strong> A missed churner loses all future revenue; a false alarm costs the revenue the offer gives up plus the contact. So the proposal uses the <strong>ranking</strong>, and section 9 chooses the cutoff that maximizes net value.</li>
+      </ul></div>
+    </div>
+    <div>
+      <h3 class="sub-h" style="margin-top:0">8.3 Permutation importance</h3>
+      <div class="prose"><ul>
+        <li>Top drivers: <strong>usage change</strong> (<code>change_mou</code>), <strong>handset age</strong>, <strong>tenure</strong>, <strong>monthly fixed charge</strong> and <strong>usage trend</strong>. Three engineered features are in the top 15: <code>usage_trend</code>, <code>revenue_per_minute</code>, <code>renewal_window</code>.</li>
+        <li><strong>Bill features have low importance</strong> (drop in ROC-AUC &lt; 0.001): <code>overage_x_nolimit</code> ranks 28, <code>asl_flag</code> 32, <code>overage_share</code> 48, <code>no_limit</code> 71.</li>
+        <li>Importance measures how much a feature helps the ranking, not how big its effect is — section 8.4 looks at the effect directly.</li>
+      </ul></div>
+      <h3 class="sub-h">8.5 Robustness</h3>
+      <table class="t"><tr><th>Model</th><th>ROC-AUC all</th><th>ROC-AUC segment</th></tr>
+        <tr><td>Full model</td><td>0.697</td><td>0.671</td></tr><tr><td>Without missing indicators</td><td>0.697</td><td>0.670</td></tr><tr><td>Without bill features</td><td>0.696</td><td>0.669</td></tr></table>
+      <p style="font-size:14px"><strong>No data leakage</strong>, and the model's value is <strong>targeting within the segment</strong>, not detecting the segment (a filter already does that).</p>
+    </div>
+  </div>
+
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">8.4 Partial dependence · 8.6 Validation of the hypotheses</span>The limit helps, but less than the raw data suggests</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div class="chart-box"><div class="chart-title">Predicted churn risk (%) by overage share, other variables held as observed</div><div class="chart-h lg"><canvas id="chPdp"></canvas></div></div>
+      <div class="grid" style="gap:10px;align-content:start">
+        <div class="verdict"><div class="ibubble bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div><h4>H4 · Targeting adds value</h4><p>Confirmed: top 30% churn at 70.4% vs 54.4%</p></div></div>
+        <div class="verdict"><div class="ibubble bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg></div><div><h4>H3 · High value at risk</h4><p>Confirmed: 21% of customers, 32% of revenue</p></div></div>
+        <div class="verdict"><div class="ibubble bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M6 12h12"/></svg></div><div><h4>H1 · Unpredictable bills</h4><p>Partly: right direction (+6.2 pts), low predictive importance</p></div></div>
+        <div class="verdict"><div class="ibubble bg-orange"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M6 12h12"/></svg></div><div><h4>H2 · Spending limit</h4><p>Smaller effect: 1.6–5.7 pts after adjusting (≈10% relative) vs 8–13 pts raw</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="prose reveal" style="max-width:none">
+    <ul>
+      <li><strong>Without a limit</strong>, predicted risk rises from <strong>48.5%</strong> to <strong>54.7%</strong> (+6.2 pts); <strong>with a limit</strong> only from 46.9% to 49.0% (+2.1 pts). The gap grows with overage: 1.6 → 3.3 → <strong>5.7 points</strong>. The limit protects most where the bill is least predictable.</li>
+      <li>The model-adjusted effect is smaller than the raw EDA gap; part of it came from credit class, tenure and handset. At high overage it is a <strong>10.4% relative reduction</strong> (54.7% → 49.0%) — the reference used in the simulation, with the raw gap (≈ 24%) as an optimistic upper bound.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======= 9. PROPOSAL ======= -->
+<section class="part" id="s9">
+  <div class="part-head reveal"><span class="part-num">SECTION 09</span></div>
+  <h2 class="part-title reveal">From Model to Proposal</h2>
+  <div class="quote reveal">Run a 3-month pilot of usage alerts + an optional spending limit for the 30% highest-risk customers in the high-overage segment, and scale it only if the pilot proves that it creates more value than it costs.</div>
+
+  <div class="grid g2 reveal">
+    <div>
+      <h3 class="sub-h" style="margin-top:0">9.1 The recommendation</h3>
+      <table class="t">
+        <tr><th>Element</th><th>Definition</th></tr>
+        <tr><td><strong>Who</strong></td><td>Overage &gt; 25% of the bill, no limit: 20,950 per 100,000</td></tr>
+        <tr><td><strong>Priority</strong></td><td>Top 30% by model risk: 70.4% churn vs 54.4% (lift 1.29×)</td></tr>
+        <tr><td><strong>What</strong></td><td>Automatic usage alerts + an optional spending limit chosen by the customer</td></tr>
+        <tr><td><strong>What not</strong></td><td>Discounts: they give revenue away to customers who would have stayed</td></tr>
+        <tr><td><strong>Owners</strong></td><td>Retention/CRM, Billing, Data team (monthly scoring)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 class="sub-h" style="margin-top:0">9.2 Assumptions for the simulation</h3>
+      <div class="tbl-scroll"><table class="t">
+        <tr><th>Input</th><th>Value / range</th></tr>
+        <tr><td>Target segment · mean bill · horizon</td><td>20,950 · 89.5 · 12 months</td></tr>
+        <tr><td>Real annual churn (whole base)</td><td>15%–35%, most likely 25%</td></tr>
+        <tr><td>Segment churn vs average</td><td>× 1.11 (55.0% / 49.6%)</td></tr>
+        <tr><td>Model lift</td><td>1.29 / 1.22 / 1.15 (top 30 / 50 / 70%)</td></tr>
+        <tr class="hl"><td>Effect of the offer</td><td>0% to 10.4%</td></tr>
+        <tr><td>Acceptance</td><td>~30% (alerts + limit), ~40% (discount)</td></tr>
+        <tr><td>Revenue given up</td><td>2–10%, likely 5%; discount 10–25%</td></tr>
+        <tr><td>Cost per contact</td><td>0.2–1.5 (automatic SMS/app alert)</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <h3 class="sub-h reveal">9.3 Impact simulation (Monte Carlo)</h3>
+  <div class="grid g2 reveal">
+    <div class="prose">
+      <p>The impact depends on inputs we do not know exactly. The <strong>Monte Carlo method</strong> (Metropolis &amp; Ulam, 1949) replaces each uncertain input with a probability distribution, draws many scenarios and computes the outcome in each — a <strong>distribution of outcomes</strong> instead of one number. Hertz (1964) introduced it for business investment decisions.</p>
+      <p><strong>1. Net value of one scenario</strong> (12 months, <em>n</em> customers contacted):</p>
+      <div class="mathbox">\[ V_i = n\,a_i\,B\,H\Big[(1-k_i)\big(1-c_i(1-e_i)\big)-(1-c_i)\Big] - n\,g_i \]</div>
+      <p style="font-size:14px">The bracket compares, for each customer who accepts, expected revenue <strong>with</strong> the offer (smaller bill \(1-k\), lower churn \(c(1-e)\)) against revenue <strong>without</strong> it.</p>
+      <p><strong>2. Estimators</strong> with \(N = 100{,}000\) scenarios (Rubinstein &amp; Kroese, 2017):</p>
+      <div class="mathbox">\[ \hat{\mu}_N = \frac{1}{N}\sum_{i=1}^{N} V_i \qquad \hat{p}_N = \frac{1}{N}\sum_{i=1}^{N} \mathbf{1}\{V_i > 0\} \]</div>
+      <p><strong>3. Precision:</strong></p>
+      <div class="mathbox">\[ SE(\hat{\mu}_N) = \frac{s}{\sqrt{N}}, \qquad SE(\hat{p}_N) = \sqrt{\frac{\hat{p}_N(1-\hat{p}_N)}{N}} \]</div>
+    </div>
+    <div>
+      <table class="t">
+        <tr><th>Symbol</th><th>Meaning</th><th>Distribution</th></tr>
+        <tr><td>\(n\)</td><td>Customers contacted</td><td>20,950 × 30/50/70/100%</td></tr>
+        <tr><td>\(a_i\)</td><td>Share who accept</td><td>Beta, mean ≈ 30% / 40%</td></tr>
+        <tr><td>\(B\)</td><td>Mean monthly bill</td><td>89.5</td></tr>
+        <tr><td>\(H\)</td><td>Horizon</td><td>12 months</td></tr>
+        <tr><td>\(k_i\)</td><td>Bill given up</td><td>Tri(2, 5, 10%) · discount Tri(10, 15, 25%)</td></tr>
+        <tr><td>\(c_i\)</td><td>Churn of contacted group</td><td>\(c^{real}_i \times 1.11 \times L\), \(c^{real}\sim\) Tri(15, 25, 35%)</td></tr>
+        <tr><td>\(e_i\)</td><td>Effect of the offer</td><td>Uniform(0, 10.4%)</td></tr>
+        <tr><td>\(g_i\)</td><td>Cost per contact</td><td>Tri(0.2, 0.5, 1.5)</td></tr>
+      </table>
+      <div class="note-box"><strong>Distributions:</strong> Triangular when only a range and a most likely value are known; Beta keeps rates in [0, 1]; Uniform for the effect because the data only bounds it. A large \(N\) makes the estimate precise, but the result is only as good as the assumed ranges — that is why the pilot measures \(e\) and \(k\).</div>
+    </div>
+  </div>
+
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3>100,000 scenarios: discounts lose, alerts sit at break-even</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-6-4">
+      <div>
+        <div class="chart-box"><div class="chart-title">Median net impact, 12 months per 100,000 customers (thousands)</div><div class="chart-h lg"><canvas id="chMC"></canvas></div></div>
+        <p style="font-weight:700;color:var(--navy);font-size:14px;margin-top:8px">Probability of gain: discount 0% · alerts + limit 2% (whole segment) → 10% (top 30%)</p>
+      </div>
+      <div class="dark">
+        <span class="tag">How the simulation works</span>
+        <p><strong>Net value = revenue kept by lower churn − revenue given up − contact cost</strong></p>
+        <ul style="margin-top:12px;font-size:14px"><li>Real churn 15–35% · acceptance ≈ 30%</li><li>Effect of the offer 0–10.4% (model-adjusted)</li><li>Revenue given up 2–10% of the bill</li></ul>
+        <div class="huge">10.1% ± 0.2</div>
+        <p style="font-size:14px">probability that the best option pays off with today's evidence (simulation error negligible)</p>
+        <p class="accent" style="margin-top:16px">Discounts give revenue away to customers who would have stayed anyway</p>
+      </div>
+    </div>
+    <p class="src" style="margin-top:10px">Method: Monte Carlo simulation (Metropolis &amp; Ulam, 1949), applied to business decisions as in Hertz (1964); estimators from Rubinstein &amp; Kroese (2017)</p>
+  </div>
+
+  <div class="grid g2 reveal">
+    <div class="tbl-scroll">
+      <table class="t">
+        <tr><th>Design</th><th>Contacted</th><th>Median net</th><th>90% range</th><th>P(net&gt;0)</th></tr>
+        <tr><td>A. Discount</td><td>Top 30%</td><td>−239K</td><td>−429K to −114K</td><td>0%</td></tr>
+        <tr><td>A. Discount</td><td>Whole segment</td><td>−948K</td><td>−1,640K to −487K</td><td>0%</td></tr>
+        <tr class="hl"><td>B. Alerts + limit</td><td>Top 30%</td><td>−39K</td><td>−109K to +11K</td><td>10%</td></tr>
+        <tr><td>B. Alerts + limit</td><td>Top 50%</td><td>−71K</td><td>−190K to +9K</td><td>7%</td></tr>
+        <tr><td>B. Alerts + limit</td><td>Whole segment</td><td>−182K</td><td>−432K to −30K</td><td>2%</td></tr>
+      </table>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><strong>Discounts destroy value in every scenario.</strong></li>
+        <li><strong>Targeting matters:</strong> the top 30% always beats the whole segment — the value of the model (H4).</li>
+        <li><strong>Even the best option is not safe with today's evidence</strong>: it pays in 10% of scenarios. It depends on two unknowns: the real effect and the revenue given up.</li>
+        <li><strong>Precision check:</strong> expected net −42.6K, SE only 117 (95% CI −42.8K to −42.3K). 100,000 scenarios are enough; the uncertainty comes from the inputs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- slide 14 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">9.4 Decision grid</span>Proposal: a low-risk pilot decides whether to scale</h3>
+    </div>
+    <div class="ast">*</div>
+    <div class="grid g-4-6">
+      <div class="grid" style="gap:12px;align-content:start">
+        <div class="wcard icard"><div class="ibubble bg-blue"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg></div><div><h4 class="c-orange">Who</h4><p style="font-size:14px">The 30% highest-risk customers in the segment (≈6,300 per 100,000)</p></div></div>
+        <div class="wcard icard"><div class="ibubble bg-orange"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 18a2 2 0 0 0 4 0z"/></svg></div><div><h4 class="c-orange">What</h4><p style="font-size:14px">Free usage alerts + an optional spending limit chosen by the customer</p></div></div>
+        <div class="wcard icard"><div class="ibubble bg-red"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg></div><div><h4 class="c-orange">What not</h4><p style="font-size:14px">No discounts: they destroy value in every simulated scenario</p></div></div>
+        <div class="stat"><p style="font-style:italic;font-weight:700;color:var(--navy);font-size:14px">Success means creating more business value than the proposal costs to implement.</p></div>
+      </div>
+      <div class="dark">
+        <p style="font-size:12px;letter-spacing:1px;font-weight:700;color:#8FB8FF;margin-bottom:12px">DECISION GRID · MEDIAN NET PER 100,000 CUSTOMERS · 1 YEAR</p>
+        <div class="tbl-scroll"><table class="dgrid">
+          <tr><th>Churn reduction</th><th>2% of bill given up</th><th>5% of bill given up</th><th>8% of bill given up</th></tr>
+          <tr><td>5%</td><td class="mid">+4K (69%)</td><td class="neg">−33K (0%)</td><td class="neg">−71K (0%)</td></tr>
+          <tr><td>10%</td><td class="pos">+38K (100%)</td><td class="mid">−1K (48%)</td><td class="neg">−38K (1%)</td></tr>
+          <tr><td>15%</td><td class="pos">+71K (100%)</td><td class="pos">+30K (92%)</td><td class="mid">−8K (37%)</td></tr>
+          <tr><td>20%</td><td class="pos">+106K (100%)</td><td class="pos">+63K (100%)</td><td class="mid">+22K (77%)</td></tr>
+          <tr><td>25%</td><td class="pos">+140K (100%)</td><td class="pos">+96K (100%)</td><td class="pos">+53K (94%)</td></tr>
+        </table></div>
+        <p style="font-size:11px;color:#9AA6CF;margin-top:4px">(probability of gain in brackets)</p>
+        <p style="font-size:14px;margin-top:12px"><span style="color:var(--lime);font-weight:700">Scale</span> if churn falls ≥ 15% with ≤ 5% of the bill given up (or ≥ 10% with ≤ 2%)<br><span style="color:#FFD36B;font-weight:700">Redesign</span> (alerts only) if the effect is 10–15% and more than 5% is given up<br><span style="color:var(--red);font-weight:700">Stop</span> if churn falls less than 10%</p>
+        <p class="accent" style="margin-top:12px">Break-even ≈ 10%, right at the model estimate (10.4%): only a pilot can tell</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- slide 15 -->
+  <div class="slide reveal">
+    <div class="slide-head">
+      <div class="slide-icon"><svg viewBox="0 0 24 24" fill="#fff"><rect x="3" y="15" width="2.6" height="5" rx=".6"/><rect x="7.3" y="12" width="2.6" height="8" rx=".6"/><rect x="11.6" y="9" width="2.6" height="11" rx=".6"/><rect x="15.9" y="6" width="2.6" height="14" rx=".6"/><rect x="20.2" y="3" width="1.8" height="17" rx=".6"/></svg></div>
+      <h3><span class="ref">9.5 Pilot design · 9.6 Risks</span>Next steps: A/B pilot first, then scale or stop</h3>
+    </div>
+    <div class="ast red">*</div>
+    <div class="timeline">
+      <div class="tl"><div class="dot bg-orange"></div><span class="when">Month 1</span><h4>Pilot setup</h4><p>Score the base; pick the top 30% of the segment; split 50/50 into treatment and control · <em>Data team</em></p></div>
+      <div class="tl"><div class="dot bg-red"></div><span class="when">Months 2–3</span><h4>A/B test</h4><p>Treatment gets alerts + optional limit; control gets nothing · <em>Retention / Billing</em></p></div>
+      <div class="tl"><div class="dot bg-blue"></div><span class="when">Month 4</span><h4>Evaluate</h4><p>Measure the churn reduction and the revenue given up; apply the decision grid · <em>Data team + Management</em></p></div>
+      <div class="tl"><div class="dot bg-navy"></div><span class="when">Month 5+</span><h4>Scale or stop</h4><p>Monthly scoring in the CRM; quarterly retraining · <em>Data team</em></p></div>
+    </div>
+    <div class="note-box" style="margin-top:22px"><strong>The pilot's risk is small:</strong> about 3,140 customers for 3 months, half of them treated. Even in the worst simulated case for the full program (−109K per year), the pilot's exposure is roughly one eighth (≈ −14K). <strong>A small, controlled bet that tells Company A whether a larger one is worth making.</strong></div>
+    <span class="tag" style="margin-top:10px">Key risks</span>
+    <div class="grid g3">
+      <div class="risk"><div class="ibubble bg-yellow" style="flex-basis:46px;height:46px"><svg viewBox="0 0 24 24" fill="#1F2A5E"><path d="M12 3l10 18H2z"/><path d="M12 9v6M12 17.5v.5" stroke="#FFC83D" stroke-width="2"/></svg></div><div><h4>Effect may not be causal</h4><p>Randomized control group in the pilot</p></div></div>
+      <div class="risk"><div class="ibubble bg-yellow" style="flex-basis:46px;height:46px"><svg viewBox="0 0 24 24" fill="#1F2A5E"><path d="M12 3l10 18H2z"/><path d="M12 9v6M12 17.5v.5" stroke="#FFC83D" stroke-width="2"/></svg></div><div><h4>Overage revenue falls more than expected</h4><p>Stop rule if more than 5% of the bill is given up</p></div></div>
+      <div class="risk"><div class="ibubble bg-yellow" style="flex-basis:46px;height:46px"><svg viewBox="0 0 24 24" fill="#1F2A5E"><path d="M12 3l10 18H2z"/><path d="M12 9v6M12 17.5v.5" stroke="#FFC83D" stroke-width="2"/></svg></div><div><h4>Balanced sample overstates churn</h4><p>Model used only as a ranking; impact uses the real churn range</p></div></div>
+      <div class="risk"><div class="ibubble bg-yellow" style="flex-basis:46px;height:46px"><svg viewBox="0 0 24 24" fill="#1F2A5E"><path d="M12 3l10 18H2z"/><path d="M12 9v6M12 17.5v.5" stroke="#FFC83D" stroke-width="2"/></svg></div><div><h4>Model drift</h4><p>Monthly monitoring of top-30% precision; quarterly retraining</p></div></div>
+      <div class="risk"><div class="ibubble bg-yellow" style="flex-basis:46px;height:46px"><svg viewBox="0 0 24 24" fill="#1F2A5E"><path d="M12 3l10 18H2z"/><path d="M12 9v6M12 17.5v.5" stroke="#FFC83D" stroke-width="2"/></svg></div><div><h4>Fairness</h4><p><code>ethnic</code> excluded; no targeting by age or vulnerability</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======= 10. CONCLUSION ======= -->
+<section class="part" id="s10">
+  <div class="part-head reveal"><span class="part-num">SECTION 10</span></div>
+  <h2 class="part-title reveal">Conclusion</h2>
+  <div class="grid g2 reveal" style="margin-top:24px">
+    <div class="wcard prose"><h4 class="c-red">The problem</h4><p>In a saturated market where growth depends on keeping customers, Company A loses high-value customers whose bills are hard to predict. Customers whose overage is more than 25% of the bill and who have no spending limit are <strong>20.9% of the base</strong>, generate <strong>32.1% of revenue</strong> (mean bill 89.5 vs 58.7) and churn at <strong>55.0%</strong>.</p></div>
+    <div class="wcard prose"><h4 class="c-orange">What the data showed</h4><p>Churn rises with the share of the bill that is overage, but only for customers <strong>without a spending limit</strong>. The raw EDA suggested the limit cuts churn by 8–13 points; after accounting for all other variables, the model puts it at <strong>1.6–5.7 points</strong>, about <strong>10% relative</strong> at high overage.</p></div>
+    <div class="wcard prose"><h4 class="c-blue">What the model adds</h4><p>A tuned XGBoost model (test ROC-AUC 0.697) tells <strong>which customers in the segment are about to leave</strong>: the top 30% churn at <strong>70.4%</strong> vs 54.4%, while a simple overage rule (55.6%) is no better than random. No data leakage; ethnicity excluded.</p></div>
+    <div class="wcard prose"><h4 class="c-navy">What the simulation showed</h4><p><strong>Discounts destroy value in every scenario.</strong> Alerts + an optional limit for the top 30% is the best option, but sits <strong>at break-even</strong>: it pays if churn falls at least ~10% with no more than ~5% of the bill given up. The model estimate (10.4%) is right at that line.</p></div>
+  </div>
+  <div class="dark reveal" style="margin-top:20px">
+    <span class="tag">The proposal</span>
+    <p style="font-size:17px">Do not launch a large program on an uncertain effect. Run a <strong>3-month randomized pilot</strong> with the top 30% of the segment (≈ 3,140 customers per 100,000), measure the effect and the revenue given up, and apply the decision rule: <span class="accent">scale</span> if the effect is ≥ 15% with ≤ 5% given up, <span class="accent">stop</span> if it is below 10%. Exposure is small (≈ −14K per 100,000 customers in the worst case).</p>
+    <p class="accent" style="margin-top:16px;font-size:18px">Key takeaway: the model makes the offer reach the right customers; the simulation shows what must be true for it to pay; the pilot finds out whether it is.</p>
+  </div>
+
+  <h3 class="sub-h reveal">References</h3>
+  <div class="refs reveal">
+    <p>Anthropic. (2026). <em>Claude</em> (Opus 5.5 version) [Large language model]. https://claude.ai</p>
+    <p>Alibaba Cloud. (2026, November 25). <em>Análisis de ideas para FA</em> [Generative AI chat]. Qwen.</p>
+    <p>Android Headlines. (2026). <em>T-Mobile's price hikes are catching up with it as more customers leave</em>. <a href="https://www.androidheadlines.com/?p=1321594" target="_blank" rel="noopener">androidheadlines.com</a></p>
+    <p>CNN Money. (2011, October 17). <em>Wireless carriers agree to end 'bill shock'</em>. <a href="https://money.cnn.com/2011/10/17/technology/fcc_wireless_bill_shock_agreement/index.htm" target="_blank" rel="noopener">money.cnn.com</a></p>
+    <p>DPL News. (2026). <em>Ingresos telecom en Perú crecen levemente en 2025; Claro tiene un tercio del mercado</em>. <a href="https://dplnews.com/ingresos-telecom-peru-crecen-levemente-2025-claro-tiene-un-tercio-del-mercado/" target="_blank" rel="noopener">dplnews.com</a></p>
+    <p>El Peruano. (2026, September 7). <em>Osiptel: Portabilidad de líneas móviles pospago alcanzó récord histórico en el Perú</em>. <a href="https://elperuano.pe/noticia/304216-osiptel-portabilidad-de-lineas-moviles-pospago-alcanzo-record-historico-en-el-peru" target="_blank" rel="noopener">elperuano.pe</a></p>
+    <p>Federal Communications Commission. (2010). <em>Bill shock</em>. <a href="https://www.fcc.gov/encyclopedia/bill-shock" target="_blank" rel="noopener">fcc.gov</a></p>
+    <p>Forbes Perú. (2026, January 16). <em>La portabilidad móvil alcanzó una cifra récord en 2025, informó el Osiptel</em>. <a href="https://forbes.pe/negocios/2026-01-16/la-portabilidad-movil-alcanzo-una-cifra-record-en-2025-informo-el-osiptel" target="_blank" rel="noopener">forbes.pe</a></p>
+    <p>Gallo, A. (2014, October 29). <em>The value of keeping the right customers</em>. Harvard Business Review. <a href="https://hbr.org/2014/10/the-value-of-keeping-the-right-customers" target="_blank" rel="noopener">hbr.org</a></p>
+    <p>Gestión. (2026). <em>Osiptel: ¿Qué operadoras tuvieron mayor portabilidad positiva en el primer semestre?</em> <a href="https://gestion.pe/economia/empresas/osiptel-que-operadoras-tuvieron-mayor-portabilidad-positiva-en-el-primer-semestre-noticia/" target="_blank" rel="noopener">gestion.pe</a></p>
+    <p>Hertz, D. B. (1964). Risk analysis in capital investment. <em>Harvard Business Review, 42</em>(1), 95–106.</p>
+    <p>Metropolis, N., &amp; Ulam, S. (1949). The Monte Carlo method. <em>Journal of the American Statistical Association, 44</em>(247), 335–341. <a href="https://doi.org/10.1080/01621459.1949.10483310" target="_blank" rel="noopener">doi.org/10.1080/01621459.1949.10483310</a></p>
+    <p>Millicom International Cellular. (2026, November 13). <em>Millicom (Tigo) signs agreement to acquire Entel Peru, expanding its presence across Latin America</em> [Form 6-K]. U.S. Securities and Exchange Commission.</p>
+    <p>OSIPTEL. (2026a). <em>Mercado peruano alcanzó los 39.4 millones de líneas móviles al cierre del primer trimestre de 2026</em> [Nota de prensa N.° 78-2026].</p>
+    <p>OSIPTEL. (2026b). <em>OSIPTEL: 78 % de las portaciones de líneas móviles registradas en mayo correspondieron a la modalidad pospago</em> [Nota de prensa N.° 79-2026].</p>
+    <p>Reusche, R. (2026). <em>Mercado móvil supera los 39.4 millones de líneas al cierre de marzo 2026</em>. Infomercado.</p>
+    <p>Rubinstein, R. Y., &amp; Kroese, D. P. (2017). <em>Simulation and the Monte Carlo method</em> (3rd ed.). Wiley. <a href="https://doi.org/10.1002/9781118631980" target="_blank" rel="noopener">doi.org/10.1002/9781118631980</a></p>
+    <p>Señal News. (2026). <em>Millicom compró Entel Perú por 1.7 billones de dólares</em>.</p>
+    <p>Simon-Kucher &amp; Partners. (2026). <em>Telco's value problem: Nearly 50% customers question what they pay for</em>. Telecompaper.</p>
+    <p>TeleSemana. (2026, November 19). <em>Perú tuvo 551.596 portaciones móviles en octubre y Claro destacó con el mayor saldo neto</em>.</p>
+    <p>Vargas, A. (2026). <em>Análisis Exploratorio de Datos I</em> [Class materials]. Universidad San Ignacio de Loyola.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="inner"><span>Company A · Churn retention proposal</span><span>GCI World 2026 · Camila Zúñiga (ZTARSNOVA)</span><a href="/" style="color:var(--navy)">← Back to ZTARS</a></div></footer>
+
+<script>
+(function(){
+  /* ---------- palette ---------- */
+  var C = {navy:'#1F2A5E', orange:'#FF8A00', blue:'#3BA0F0', red:'#F25B5B', yellow:'#FFC83D', gray:'#8E93A8', grid:'#E4E8F2', text:'#2B2F45'};
+  if (window.Chart) {
+    Chart.defaults.font.family = "'Lato', system-ui, sans-serif";
+    Chart.defaults.font.size = 12;
+    Chart.defaults.color = C.text;
+    Chart.defaults.plugins.legend.labels.usePointStyle = true;
+    Chart.defaults.maintainAspectRatio = false;
+  }
+
+  /* value-label plugin (like the slide charts) */
+  var labels = {
+    id:'vlabels',
+    afterDatasetsDraw:function(chart, args, opts){
+      if(!opts || !opts.on) return;
+      var ctx = chart.ctx; ctx.save();
+      ctx.font = '700 11px Lato, sans-serif'; ctx.fillStyle = C.text;
+      chart.data.datasets.forEach(function(ds, di){
+        var meta = chart.getDatasetMeta(di); if(meta.hidden) return;
+        meta.data.forEach(function(el, i){
+          var v = ds.data[i]; if(v === null || v === undefined) return;
+          var txt = opts.fmt ? opts.fmt(v) : v;
+          var horiz = chart.options.indexAxis === 'y';
+          if (horiz){ ctx.textBaseline='middle'; ctx.textAlign = v < 0 ? 'right':'left'; ctx.fillText(txt, el.x + (v<0?-6:6), el.y); }
+          else { ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText(txt, el.x, el.y - 6); }
+        });
+      });
+      ctx.restore();
+    }
+  };
+
+  /* hline plugin (average line) */
+  var hline = {
+    id:'hline',
+    afterDraw:function(chart, args, o){
+      if(!o || o.value === undefined) return;
+      var y = chart.scales.y.getPixelForValue(o.value), a = chart.chartArea, ctx = chart.ctx;
+      ctx.save(); ctx.setLineDash([6,5]); ctx.strokeStyle = C.gray; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(a.left, y); ctx.lineTo(a.right, y); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = C.gray; ctx.font = '700 11px Lato'; ctx.textAlign='left';
+      ctx.fillText(o.label || '', a.left + 6, y - 5); ctx.restore();
+    }
+  };
+
+  var made = {};
+  function grid(){ return {color:C.grid}; }
+  var specs = {
+    chPort: function(){ return {type:'bar', data:{labels:['Claro','Entel','Bitel','Movistar'], datasets:[{data:[102058,34072,-33301,-103221], backgroundColor:C.red, borderRadius:3, barPercentage:.7}]},
+      options:{indexAxis:'y', plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toLocaleString('en-US');}}}, scales:{x:{min:-150000,max:150000,grid:grid(),ticks:{callback:function(v){return v.toLocaleString('en-US');}}}, y:{grid:{display:false}}}}}; },
+    chOut: function(){ return {type:'bar', data:{labels:['All customers','MCD outliers','Classical MH outliers'], datasets:[{data:[49.5,55.1,59.1], backgroundColor:[C.gray,C.orange,C.red], borderRadius:4, barPercentage:.6}]},
+      options:{plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v+'%';}}}, scales:{y:{min:40,max:65,grid:grid()}, x:{grid:{display:false}}}}}; },
+    chCramer: function(){ var d=[['crclscod',.0813],['asl_flag',.0694],['hnd_webcap',.0677],['ethnic*',.0654],['dualband',.054],['area',.0519],['uniqsubs',.0513],['models',.0498],['refurb_new',.0318],['marital',.0287],['prizm_social_one',.0218],['creditcd',.0168],['kid0_2',.0097],['new_cell',.0052]];
+      return {type:'bar', data:{labels:d.map(function(x){return x[0];}), datasets:[{data:d.map(function(x){return x[1];}), backgroundColor:d.map(function(x){return x[0]==='asl_flag'?C.orange:(x[0]==='ethnic*'?'#C9CDDA':C.blue);}), borderRadius:3}]},
+      options:{indexAxis:'y', plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toFixed(3);}}}, scales:{x:{max:.1,grid:grid()}, y:{grid:{display:false}}}}}; },
+    chNum: function(){ var d=[['eqpdays',.148],['hnd_price',.1169],['totmrc_Mean',.0849],['mou_Mean',.079],['complete_Mean',.0712],['change_mou',.0594],['custcare_Mean',.0587],['months',.0505],['models',.0483],['phones',.0452],['rev_Mean',.0302],['drop_vce_Mean',.027],['ovrmou_Mean',.0238],['roam_Mean',.0056]];
+      return {type:'bar', data:{labels:d.map(function(x){return x[0];}), datasets:[{data:d.map(function(x){return x[1];}), backgroundColor:d.map(function(x){return x[0]==='ovrmou_Mean'?C.orange:(x[0]==='eqpdays'?C.red:C.navy);}), borderRadius:3}]},
+      options:{indexAxis:'y', plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toFixed(3);}}}, scales:{x:{max:.17,grid:grid()}, y:{grid:{display:false}}}}}; },
+    chTenure: function(){ return {type:'bar', data:{labels:['6–10','11–13','14–24','25–36','37+'], datasets:[{data:[33.8,61.4,51.2,50.0,47.3], backgroundColor:[C.blue,C.red,C.orange,C.blue,C.blue], borderRadius:4, barPercentage:.7}]},
+      options:{plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toFixed(1);}}, hline:{value:49.6,label:'49.6% global'}}, scales:{y:{min:0,max:75,grid:grid()}, x:{grid:{display:false}, title:{display:true,text:'Tenure (months)'}}}}}; },
+    chMiss: function(){ var lab=['change_mou','rev_Mean (billing)','hnd_webcap','prizm_social_one','numbcars','marital','avg6mou','hnd_price'];
+      return {type:'bar', data:{labels:lab, datasets:[{label:'Missing',data:[76.09,68.63,59.15,51.57,50.23,47.86,40.23,36.72],backgroundColor:C.red,borderRadius:3},{label:'Present',data:[49.32,49.49,48.47,49.40,48.91,49.59,49.83,49.67],backgroundColor:C.blue,borderRadius:3}]},
+      options:{plugins:{legend:{position:'bottom'}}, scales:{y:{min:0,max:85,grid:grid()}, x:{grid:{display:false}}}}}; },
+    chOverage: function(){ return {type:'line', data:{labels:['No overage','<10%','10–25%','25–45%','>45%'], datasets:[
+        {label:'No spending limit',data:[50.1,47.9,50.4,53.2,57.0],borderColor:C.orange,backgroundColor:C.orange,pointRadius:6,borderWidth:3,tension:0},
+        {label:'Spending limit',data:[41.3,38.4,40.7,40.5,43.9],borderColor:C.blue,backgroundColor:C.blue,pointRadius:6,borderWidth:3,tension:0}]},
+      options:{plugins:{legend:{position:'bottom'}, vlabels:{on:true, fmt:function(v){return v.toFixed(1);}}}, scales:{y:{min:30,max:65,grid:grid()}, x:{grid:{display:false}, title:{display:true,text:'Overage as a share of the bill'}}}}}; },
+    chSeg: function(){ return {type:'bar', data:{labels:['6–10','11–13','14–24','25+'], datasets:[{data:[44.9,65.8,56.6,50.5], backgroundColor:[C.blue,C.red,C.orange,C.blue], borderRadius:4, barPercentage:.7}]},
+      options:{plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toFixed(1);}}, hline:{value:55.0,label:'segment avg 55.0%'}}, scales:{y:{min:0,max:80,grid:grid()}, x:{grid:{display:false}, title:{display:true,text:'Tenure (months)'}}}}}; },
+    chFeat: function(){ var lab=['renewal_window','low_usage','inactive_lines=3','usage_trend Q1','revenue/min Q5','overage_share >45%','target_segment','no_limit'];
+      return {type:'bar', data:{labels:lab, datasets:[{label:'Flag / high group',data:[61.4,60.8,64.5,59.9,56.1,54.8,55.0,51.0],backgroundColor:C.red,borderRadius:3},{label:'Rest / low group',data:[46.7,48.7,48.5,47.5,44.5,46.5,48.1,40.9],backgroundColor:C.blue,borderRadius:3}]},
+      options:{indexAxis:'y', plugins:{legend:{position:'bottom'}}, scales:{x:{min:30,max:70,grid:grid()}, y:{grid:{display:false}}}}}; },
+    chAuc: function(){ return {type:'bar', data:{labels:['Logistic Regression','Random Forest','XGBoost','XGBoost (tuned)'], datasets:[{data:[.654,.680,.690,.695], backgroundColor:[C.gray,C.gray,C.red,C.orange], borderRadius:2, barPercentage:.75}]},
+      options:{plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toFixed(3);}}}, scales:{y:{min:.5,max:.72,grid:grid()}, x:{grid:{display:false}}}}}; },
+    chDecile: function(){ var d=[77.0,71.0,63.2,60.7,59.7,57.8,49.4,40.7,36.8,27.9];
+      return {type:'bar', data:{labels:['1','2','3','4','5','6','7','8','9','10'], datasets:[{data:d, backgroundColor:d.map(function(v,i){return i<3?C.orange:C.red;}), borderRadius:2, barPercentage:.8}]},
+      options:{plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v.toFixed(1);}}, hline:{value:54.4,label:'segment avg 54.4%'}}, scales:{y:{min:0,max:90,grid:grid()}, x:{grid:{display:false}, title:{display:true,text:'Risk decile'}}}}}; },
+    chPdp: function(){ return {type:'line', data:{labels:['0%','10%','25%','45%','60%'], datasets:[
+        {label:'No spending limit',data:[48.5,49.9,51.0,51.9,54.7],borderColor:C.orange,backgroundColor:C.orange,pointRadius:6,borderWidth:3},
+        {label:'Spending limit',data:[46.9,47.4,47.7,48.0,49.0],borderColor:C.blue,backgroundColor:C.blue,pointRadius:6,borderWidth:3}]},
+      options:{plugins:{legend:{position:'bottom'}, vlabels:{on:true, fmt:function(v){return v.toFixed(1);}}}, scales:{y:{min:44,max:57,grid:grid()}, x:{grid:{display:false}, title:{display:true,text:'Overage share of the bill'}}}}}; },
+    chMC: function(){ return {type:'bar', data:{labels:['Alerts + limit, top 30%','Alerts + limit, top 50%','Alerts + limit, top 70%','Alerts + limit, whole segment','Discount, top 30%'], datasets:[{data:[-39,-71,-108,-182,-239], backgroundColor:[C.orange,C.gray,C.gray,C.gray,C.red], borderRadius:2, barPercentage:.7}]},
+      options:{indexAxis:'y', plugins:{legend:{display:false}, vlabels:{on:true, fmt:function(v){return v+'K';}}}, scales:{x:{min:-300,max:0,grid:grid()}, y:{grid:{display:false}}}}}; }
+  };
+  function build(id){
+    if(made[id] || !window.Chart || !specs[id]) return;
+    var el = document.getElementById(id); if(!el) return;
+    var cfg = specs[id](); cfg.plugins = [labels, hline];
+    cfg.options.animation = {duration:1100, easing:'easeOutQuart'};
+    cfg.options.layout = {padding:{top:18,right:30,left:4}};
+    made[id] = new Chart(el, cfg);
+  }
+
+  /* ---------- reveal + lazy charts ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      e.target.querySelectorAll('canvas').forEach(function(c){ build(c.id); });
+      io.unobserve(e.target);
+    });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- nav active + progress ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    bar.style.width = (p*100) + '%';
+    var cur = 0;
+    secs.forEach(function(s, i){ if(s && s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach(function(a, i){ a.classList.toggle('active', i === cur && h.scrollTop > 300); });
+    var act = links[cur]; if(act && h.scrollTop > 300){ var nl = document.getElementById('navlinks'); var off = act.offsetLeft - nl.clientWidth/2 + act.clientWidth/2; if(Math.abs(nl.scrollLeft - off) > 40) nl.scrollLeft = off; }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---------- KaTeX ---------- */
+  window.addEventListener('load', function(){
+    if(window.renderMathInElement){
+      renderMathInElement(document.body, {delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}], throwOnError:false});
+    }
+  });
+})();
+</script>
+</body>
+</html>
