@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DS &amp; IA · Fix the Bill Before Customers Leave · ZTARS</title>
+<title>DS &amp; IA · Camila Zúñiga · ZTARS - RizeWorld</title>
+<link rel="stylesheet" href="./static/css/style.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Arimo:wght@400;700&family=Courier+Prime:wght@400;700&family=Montserrat:wght@300;400;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -18,7 +19,7 @@
   --radius:10px; --shadow:0 4px 18px rgba(31,42,94,.10);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 html,body{overflow-x:hidden}
 body{font-family:'Lato',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;font-size:16px}
 a{color:var(--blue)}
@@ -26,34 +27,61 @@ code{font-family:'Courier Prime',ui-monospace,monospace;background:#F1F4FA;paddi
 strong{color:var(--navy)}
 
 /* ---------- Top nav ---------- */
-.topnav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.topnav .inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 24px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--navy);font-weight:900;letter-spacing:.5px;white-space:nowrap}
-.brand .star{color:var(--orange);font-size:30px;line-height:0;font-family:Arimo,sans-serif;font-weight:700;transform:translateY(5px)}
-.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-.navlinks::-webkit-scrollbar{display:none}
-.navlinks a{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:7px 12px;border-radius:20px;white-space:nowrap;transition:.2s}
-.navlinks a:hover{background:var(--card);color:var(--navy)}
-.navlinks a.active{background:var(--navy);color:#fff}
-.back{font-size:13px;font-weight:700;text-decoration:none;color:#fff;background:var(--orange);padding:8px 16px;border-radius:20px;white-space:nowrap}
-.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--orange);width:0}
+/* ---------- Progress line (works with the original floating nav) ---------- */
+.progress{position:fixed;left:0;top:0;height:4px;background:var(--orange);width:0;z-index:1100}
+/* ---------- Contents strip ---------- */
+.toc{max-width:1240px;margin:0 auto;padding:26px 24px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.toc .lbl{font-family:'Courier Prime',monospace;font-weight:700;color:var(--orange);font-size:13px;letter-spacing:1px;margin-right:6px}
+.toc a{font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;padding:7px 14px;border-radius:20px;background:var(--card);transition:.2s}
+.toc a:hover{background:var(--navy);color:#fff}
+
+/* ---------- Student intro ---------- */
+.me{position:relative;background:#EFEFEF;height:100vh;min-height:680px;max-height:1000px;overflow:hidden;font-family:'Montserrat',sans-serif}
+.me-yellow{position:absolute;right:0;top:0;bottom:0;width:22.6%;background:#FFD94F;border-top-left-radius:44px}
+.me-text{position:absolute;left:5%;top:25%;z-index:3}
+.me .hi{font-weight:300;font-size:clamp(40px,4.4vw,76px);color:#14183A;line-height:1;letter-spacing:-1px}
+.me h1{font-weight:800;font-size:clamp(56px,6.6vw,118px);line-height:.95;color:#14183A;letter-spacing:-3px;margin-top:.35em}
+.me .pill{display:inline-block;margin-top:34px;background:#8CFF1E;color:#111;font-family:'Space Mono','Courier Prime',monospace;font-size:clamp(18px,2vw,36px);padding:.32em 1.1em;border-radius:60px}
+.me .meta{margin-top:22px;font-size:15px;color:#3C4160;max-width:420px;line-height:1.5}
+.me .meta strong{color:#14183A}
+.me-ast{position:absolute;left:27%;top:16%;width:15.5vw;max-width:300px;z-index:1}
+.me-ast svg{width:100%;height:auto;display:block;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.me-dot{position:absolute;left:41.4%;top:35%;width:20px;height:20px;border-radius:50%;background:#1EC8D2;z-index:1}
+.me-photo{position:absolute;left:31%;bottom:0;height:75%;max-height:780px;z-index:2;pointer-events:none}
+.me-arrow{position:absolute;right:17%;top:22%;width:clamp(110px,11.8vw,230px);aspect-ratio:1;border-radius:50%;background:#33AAFF;display:grid;place-items:center;z-index:4;transition:transform .25s;box-shadow:0 12px 30px rgba(51,170,255,.35)}
+.me-arrow:hover{transform:translateX(6px)}
+.me-arrow svg{width:34%;height:34%}
+@media(max-width:900px){
+  .me{height:auto;max-height:none;min-height:0;padding:110px 0 0}
+  .me-yellow{width:100%;top:auto;height:42%;border-top-left-radius:44px}
+  .me-text{position:relative;left:auto;top:auto;padding:0 24px}
+  .me-ast{left:auto;right:6%;top:96px;width:28vw}
+  .me-dot{display:none}
+  .me-photo{position:relative;left:auto;display:block;margin:30px auto 0;height:auto;width:min(92%,520px)}
+  .me-arrow{right:6%;top:auto;bottom:24px;width:84px}
+}
 
 /* ---------- Hero (slide 1) ---------- */
-.hero{position:relative;overflow:hidden;min-height:640px;display:grid;grid-template-columns:1fr 420px;max-width:100%}
-.hero-left{position:relative;padding:48px 0 0 max(24px,calc((100vw - 1240px)/2 + 24px));display:flex;flex-direction:column}
+.hero{position:relative;overflow:hidden;min-height:700px;display:grid;grid-template-columns:1fr 420px;max-width:100%}
+.hero-left{position:relative;padding:110px 0 0 max(24px,calc((100vw - 1240px)/2 + 24px));display:flex;flex-direction:column}
 .pill-peach{display:inline-block;background:var(--peach);color:var(--orange);font-family:Arimo,sans-serif;font-weight:700;font-size:20px;padding:14px 26px;border-radius:12px;align-self:flex-start;min-width:min(520px,90%)}
 .hero h1{font-family:Arimo,sans-serif;font-size:clamp(38px,5vw,60px);line-height:1.1;color:var(--navy);margin-top:70px;max-width:560px}
 .hero .sub{font-size:20px;margin-top:12px;color:var(--text)}
 .pill-lime{display:inline-block;background:var(--lime);color:var(--navy);font-family:'Courier Prime',monospace;font-size:17px;padding:8px 28px;border-radius:30px;margin-top:22px;align-self:flex-start}
 .hero-yellow{background:var(--yellow);margin-top:24px;margin-left:calc(-1 * max(24px,calc((100vw - 1240px)/2 + 24px)));padding:28px 0 36px max(24px,calc((100vw - 1240px)/2 + 24px));position:relative;flex:1;margin-right:-60px}
 .hero-yellow h3{color:var(--blue);font-style:italic;font-family:Arimo,sans-serif;font-size:28px}
+.gci{display:inline-flex;flex-direction:column;gap:8px;background:#fff;border-radius:14px;padding:14px 20px 12px;box-shadow:0 6px 18px rgba(31,42,94,.12);margin-bottom:6px}
+.gci img{height:34px;width:auto;display:block}
+.gci .gci-word{font-family:'Lato',sans-serif;font-weight:400;font-size:24px;line-height:1.1;letter-spacing:.2px;background:linear-gradient(90deg,#B99AF0 0%,#7F8FF0 50%,#3E86F0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gci .gci-fb{display:none;font-weight:700;color:var(--navy);font-size:13px}
 .hero-yellow p{font-size:15px;margin-top:8px;color:var(--text)}
 .hero-arrow{position:absolute;right:120px;bottom:40px;width:72px;height:72px;border-radius:50%;background:var(--blue);border:4px solid #fff;display:grid;place-items:center;text-decoration:none;box-shadow:var(--shadow);transition:.2s}
 .hero-arrow:hover{transform:translateY(3px)}
 .hero-arrow svg{width:28px;height:28px}
 .hero-right{position:relative;background:linear-gradient(90deg,transparent 0 33%,var(--blue) 33%)}
-.big-ast{position:absolute;left:-130px;top:120px;font-family:Arimo,sans-serif;font-weight:700;color:var(--orange);font-size:240px;line-height:1;user-select:none;z-index:2}
-.phone{position:absolute;left:0;top:90px;width:300px;height:500px;background:var(--navy);border-radius:26px;padding:16px;z-index:3;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.big-ast{position:absolute;left:-130px;top:160px;font-family:Arimo,sans-serif;font-weight:700;color:var(--orange);font-size:240px;line-height:1;user-select:none;z-index:2}
+.phone{position:absolute;left:0;top:130px;width:300px;height:500px;background:var(--navy);border-radius:26px;padding:16px;z-index:3;box-shadow:0 20px 40px rgba(0,0,0,.25)}
 .phone .screen{background:#DCE9F8;width:100%;height:100%;border-radius:14px;padding:30px 22px;display:flex;flex-direction:column}
 .phone .label{font-family:'Courier Prime',monospace;font-weight:700;color:var(--navy);font-size:14px;letter-spacing:1px}
 .phone .num{color:var(--red);font-family:Arimo,sans-serif;font-weight:700;font-size:46px;margin-top:22px;line-height:1}
@@ -183,36 +211,73 @@ footer .inner{max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;just
 <body>
 
 <!-- ======= NAV ======= -->
-<nav class="topnav">
-  <div class="inner">
-    <a class="brand" href="index.html"><span class="star">*</span> ZTARS · DS &amp; IA</a>
-    <div class="navlinks" id="navlinks">
-      <a href="#summary">Summary</a>
-      <a href="#s1">1 · Market</a>
-      <a href="#s2">2 · Data</a>
-      <a href="#s3">3 · EDA</a>
-      <a href="#s4">4 · Problem</a>
-      <a href="#s5">5 · Preprocessing</a>
-      <a href="#s6">6 · Features</a>
-      <a href="#s7">7 · Model</a>
-      <a href="#s8">8 · Evaluation</a>
-      <a href="#s9">9 · Proposal</a>
-      <a href="#s10">10 · Conclusion</a>
+<!-- Barra de Navegación (la original del sitio) -->
+<nav class="floating-nav" id="floatingNav">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <img src="./static/images/logo.png" alt="RizeWorld Logo">
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#team">Team</a></li>
+            <li><a href="index.html#blog">Blog</a></li>
+            <li><a href="index.html#case-study">Case Study</a></li>
+        </ul>
+        <a href="#" id="navAvatar" class="nav-avatar" title="Iniciar Sesión">
+            <img src="./static/images/zee.png" alt="User Avatar">
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menú">
+            <span class="hamburger"></span>
+        </button>
     </div>
-    <a class="back" href="index.html">← Home</a>
-  </div>
-  <div class="progress" id="progress"></div>
+    <div class="nav-mobile-menu" id="navMobileMenu">
+        <ul class="nav-mobile-links">
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#team">Team</a></li>
+            <li><a href="index.html#blog">Blog</a></li>
+            <li><a href="index.html#case-study">Case Study</a></li>
+        </ul>
+    </div>
 </nav>
+<div class="progress" id="progress"></div>
+
+<!-- ======= STUDENT INTRO ======= -->
+<section class="me" id="me">
+  <div class="me-yellow"></div>
+  <div class="me-ast" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><g fill="#FF8A00" transform="translate(100 100)">
+      <rect x="-14" y="-100" width="28" height="200"/>
+      <rect x="-14" y="-100" width="28" height="200" transform="rotate(45)"/>
+      <rect x="-14" y="-100" width="28" height="200" transform="rotate(90)"/>
+      <rect x="-14" y="-100" width="28" height="200" transform="rotate(135)"/>
+    </g></svg>
+  </div>
+  <span class="me-dot" aria-hidden="true"></span>
+  <div class="me-text">
+    <p class="hi">Hi I’m</p>
+    <h1>Camila<br>Zúñiga</h1>
+    <span class="pill">Data Science student</span>
+    <p class="meta">Final assignment for <strong>GCI World 2026</strong> · Matsuo-Iwasawa Lab, The University of Tokyo</p>
+  </div>
+  <img class="me-photo" src="./static/images/camila.png" alt="Camila Zúñiga">
+  <a class="me-arrow" href="#case" aria-label="See the case">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l9 9-9 9"/></svg>
+  </a>
+</section>
 
 <!-- ======= HERO (slide 1) ======= -->
-<header class="hero">
+<header class="hero" id="case">
   <div class="hero-left">
     <span class="pill-peach">Customer Churn Retention Proposal</span>
     <h1>Fix the Bill Before Customers Leave</h1>
     <p class="sub">A data-driven retention proposal for Company A</p>
     <span class="pill-lime">Data Science · Telecom</span>
     <div class="hero-yellow">
-      <h3>GCI World 2026</h3>
+      <div class="gci">
+        <img src="https://weblab.t.u-tokyo.ac.jp/wp-content/uploads/2024/09/479f053d38b915662e871d114191a2b4-3-768x120.png" alt="Matsuo-Iwasawa Lab · The University of Tokyo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="gci-fb">Matsuo-Iwasawa Lab · UTokyo</span>
+        <span class="gci-word">GCI World 2026 September</span>
+      </div>
       <p>Final Assignment · Camila Zúñiga (ZTARSNOVA)</p>
       <p>November 2026</p>
       <a class="hero-arrow" href="#summary" aria-label="Start">
@@ -237,6 +302,11 @@ footer .inner{max-width:1240px;margin:0 auto;padding:18px 24px;display:flex;just
     </div>
   </div>
 </header>
+
+<nav class="toc" aria-label="Contents">
+  <span class="lbl">CONTENTS</span>
+  <a href="#summary">Summary</a><a href="#s1">1 · Market</a><a href="#s2">2 · Data</a><a href="#s3">3 · EDA</a><a href="#s4">4 · Problem</a><a href="#s5">5 · Preprocessing</a><a href="#s6">6 · Features</a><a href="#s7">7 · Model</a><a href="#s8">8 · Evaluation</a><a href="#s9">9 · Proposal</a><a href="#s10">10 · Conclusion</a>
+</nav>
 
 <main class="wrap">
 
@@ -1230,17 +1300,11 @@ p_test = model.predict_proba(X_test)[:, <span class="s">1</span>]  <span class="
   }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 
-  /* ---------- nav active + progress ---------- */
-  var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
-  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  /* ---------- progress line ---------- */
   var bar = document.getElementById('progress');
   function onScroll(){
-    var h = document.documentElement, p = h.scrollTop / (h.scrollHeight - h.clientHeight);
+    var h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
     bar.style.width = (p*100) + '%';
-    var cur = 0;
-    secs.forEach(function(s, i){ if(s && s.getBoundingClientRect().top < 140) cur = i; });
-    links.forEach(function(a, i){ a.classList.toggle('active', i === cur && h.scrollTop > 300); });
-    var act = links[cur]; if(act && h.scrollTop > 300){ var nl = document.getElementById('navlinks'); var off = act.offsetLeft - nl.clientWidth/2 + act.clientWidth/2; if(Math.abs(nl.scrollLeft - off) > 40) nl.scrollLeft = off; }
   }
   window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -1252,5 +1316,6 @@ p_test = model.predict_proba(X_test)[:, <span class="s">1</span>]  <span class="
   });
 })();
 </script>
+<script src="./static/js/main.js"></script>
 </body>
 </html>
